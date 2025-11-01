@@ -1,3 +1,4 @@
+    PS: We're having some internet troubles which doesn't allow us to commit certain changes from teh codespace to the branch.
 # BikyMecto
   From A to b, no more Stressia!
 ## What is BikyMecto

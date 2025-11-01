@@ -1,5 +1,4 @@
 .navbar{
-    /* position: fixed; */
     padding-top: 10px;
     padding-left:10px;
     width: 100%;
@@ -7,14 +6,15 @@
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     display: flex;
     align-items: center;
+    position: sticky;
     justify-content: space-between;
 
 }
 .navbar .logo img {
+  margin-left: 200%;
   height: 60px;
   width: auto;
 }
-
 .nav-links {
   list-style: none;
   display: flex;
@@ -46,5 +46,18 @@
   font-weight: 500;
   transition: color 0.3s ease;
 }
+.signup-btn {
+    font-size: 18px;
+    background-color: #f1ffc6;
+    color: #00552d;
+    border: none;
+    padding: 5px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.signup-btn:hover {
+    background-color: #e4ff8c;
+}
+
 
 

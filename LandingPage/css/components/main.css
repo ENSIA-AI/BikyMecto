@@ -1,0 +1,38 @@
+main #home {
+    background-color: var(--accent-yellow);
+}
+main #home img {
+    display: flex;
+    width: 30%;
+    height: auto;
+    margin-left: 55%;
+}
+main #home .cta-button{
+    background-color: var(--main-green);
+    color: var(--primary-foreground);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+main #home .cta-button:hover{
+    background-color: var(--muted-foreground);
+}
+main #home a {
+    text-decoration: none;
+    list-style:none;
+}
+main #about{
+    background-color: var(--secondary-background);
+}
+main #HowItWorks{
+    background-color: var(--accent-yellow);
+}
+main #Reviwes{
+    background-color: var(--secondary-background);
+}
+main #Contact{
+    background-color: var(--accent-yellow);
+}
+
