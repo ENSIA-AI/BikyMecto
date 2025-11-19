@@ -1,0 +1,527 @@
+.Co-Op_Rides {
+  text-align: center;
+  padding: 3rem 5rem;
+  transition: var(--transition);
+}
+
+.Co-Op_Rides:hover {
+  transform: translateY(-3px);
+  text-shadow: 0 4px 12px rgba(0, 153, 79, 0.25);
+}
+
+.Co-Op_Rides h1 {
+  font-weight: var(--title-weight);
+  font-size: 46px;
+  color: var(--brand-green);
+  margin-bottom: 10px;
+}
+
+.Co-Op_Rides p {
+  font-size: 18px;
+  margin-top: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+.create-trip {
+  background: linear-gradient(135deg, var(--brand-green), var(--gradient-end));
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  width: 170px;
+  height: 52px;
+  font-size: 15px;
+  font-family: 'Alata', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin: 1rem 0 2rem;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+
+.create-trip:hover {
+  background: linear-gradient(135deg, #00c66a, #00994f);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px) scale(1.03);
+}
+
+.create-trip .material-symbols-outlined {
+  margin-right: 6px;
+  color: white;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  align-items: center;
+  margin-bottom:2rem;
+}
+
+.ride-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: #fff;
+  border: 1px solid rgba(0, 128, 0, 0.1);
+  border-radius: 30px;
+  padding: 3rem;
+  width: 90%;
+  box-shadow: 
+  0 8px 20px rgba(0, 128, 0, 0.12),
+  0 4px 8px rgba(0, 128, 0, 0.08);
+            
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.ride-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--brand-green);
+}
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  transition: var(--transition);
+}
+
+.profile:hover {
+  transform: translateY(-4px);
+}
+
+.subprofile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: var(--transition);
+}
+
+.subprofile:hover {
+  transform: translateY(-2px);
+}
+
+.avatar {
+  background: linear-gradient(135deg, var(--brand-green), var(--gradient-end));
+  color: #fff;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  font-family: 'Montserrat', sans-serif;
+  transition: var(--transition);
+}
+
+.avatar:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px 4px rgba(0, 200, 0, 0.6);
+  transform: scale(1.05);
+}
+
+.info {
+  text-align: left;
+  transition: var(--transition);
+}
+
+.info:hover {
+  transform: translateX(3px);
+}
+
+.name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: #000;
+}
+
+.age {
+  font-size: 14px;
+  color: #5e6a7c;
+}
+
+.rating {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #000;
+}
+
+.spots {
+  background-color: #93e29a;
+  color: #00552d;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  margin-top: 2rem;
+  transition: var(--transition);
+}
+
+.spots:hover {
+  background-color: #8aff95;
+}
+
+/* ==============================
+   Trip Info
+================================*/
+.trip-info {
+  flex: 1;
+  text-align: left;
+  transition: var(--transition);
+}
+
+.trip-info:hover {
+  transform: translateY(-3px);
+}
+
+.trip-title {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--brand-green);
+  font-weight: 600;
+  font-size: 20px;
+  margin-bottom: 1.5rem;
+}
+
+.trip-details p {
+  margin: 0.4rem 0;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: var(--transition);
+  line-height: 1.5rem;
+}
+
+.trip-details p:hover {
+  transform: translateX(5px);
+  color: var(--brand-green);
+}
+
+.trip-details .material-symbols-outlined {
+  font-size: 22px;
+  color: var(--brand-green);
+}
+
+
+.conditions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: 1;
+  text-align: left;
+  transition: var(--transition);
+  
+}
+
+
+
+.conditions h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.conditions p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.join {
+  position: absolute;
+  bottom: 1rem;
+  right: 1.5rem;
+}
+
+.join-btn {
+  padding: 0.6rem 2.2rem;
+  background: linear-gradient(135deg, var(--brand-green), var(--gradient-end));
+  color: #fff;
+  font-weight: 500;
+  font-family: 'Alata', sans-serif;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.join-btn:hover {
+  background: linear-gradient(135deg, #00c66a, #00994f);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px) scale(1.03);
+}
+.why-choose-us {
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.5rem;
+  color: var(--brand-green);
+  margin-top: 2rem;
+}
+.advantages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+  width: 94%;
+  margin-inline: auto;
+}
+.advan_card {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff, #f6fff8);
+  border-radius: 60px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 0 20px 20px rgba(11, 61, 36, 0.1);
+  border: 1px solid rgba(0, 153, 79, 0.1);
+  transition: all 0.4s ease;
+  overflow: hidden;
+  height: 320px;
+}
+
+.advan_card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 30px 35px rgba(0, 153, 79, 0.25);
+  background: linear-gradient(180deg, #ffffff, #ecffef);
+}
+.advan_card::after{
+  content: "";
+    position: absolute;
+    height: 8px;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    background: #00552D;
+    background: linear-gradient(90deg,rgba(0, 85, 45, 1) 0%, rgba(0, 198, 106, 1) 100%, rgba(241, 255, 198, 1) 61%);
+    border-radius: 30px;
+}
+
+/* ----- Icon container ----- */
+.icon {
+ 
+  position: relative;
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 3rem;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--brand-green), var(--gradient-end));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 38px;
+ box-shadow: 0 0 20px 15px rgba(0, 153, 50, 0.25);
+
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+/* ----- white diagonal lines inside icon ----- */
+.icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ----- hover on icon (glow + movement) ----- */
+.advan_card:hover .icon {
+  transform: scale(1.1) rotate(2deg);
+  box-shadow: 0 8px 25px rgba(0, 153, 79, 0.45),
+              0 0 20px rgba(0, 255, 150, 0.3);
+}
+
+/* ----- Titles and text ----- */
+.title_card {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.5rem;
+  color: var(--brand-green);
+  margin-bottom: 2rem;
+}
+
+.paragraph_card {
+  font-size: 0.85rem;
+  color: #333;
+  line-height: 1.6;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+
+.advan_tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(0, 153, 79, 0.08);
+  color: var(--brand-green);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.4rem 0.9rem;
+  margin-top: 1.5rem;
+  box-shadow: inset 0 0 0 1px rgba(0, 153, 79, 0.15);
+  transition: all 0.3s ease;
+}
+
+.advan_card:hover .advan_tag {
+  background: rgba(0, 153, 79, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(0, 153, 79, 0.25);
+}
+.advan_card .material-symbols-outlined {
+  font-size: 45px;
+ 
+}
+
+
+.match-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #e8f7eb;
+  border: 1px solid rgba(0, 128, 0, 0.2);
+  border-radius: 40px;
+  padding: 8px 10px;
+  color: #146c43;
+  font-weight: 600;
+  font-size: 10px;
+  box-shadow: 0 4px 10px rgba(0, 128, 0, 0.08);
+  margin-top: 15px;
+}
+.match-rate:hover{
+  background-color: #d1eed8;
+  box-shadow: 0 6px 15px rgba(0, 128, 0, 0.15);
+}
+
+.match-rate .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateX(-40px); 
+  transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 600px) {
+
+
+  .Co-Op_Rides {
+    padding: 3rem;
+  }
+  .Co-Op_Rides h1 {
+    font-size: 35px;
+  }
+  .Co-Op_Rides p {
+    font-size: 15px;
+  }
+
+  .create-trip {
+    width: 70%;
+    height: 50px;
+    font-size: 14px;
+  }
+
+  
+  .cards {
+    width: 100%;
+    gap: 1rem;
+  }
+
+  
+  .ride-card {
+    flex-direction: column;
+    width: 100%;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .profile{
+    width: 100%;
+    display:flex;
+    align-items:flex-start;
+  }
+
+  .subprofile {
+    display:flex;
+    align-items:flex-start;
+  }
+
+  .info {
+    text-align: center;
+  }
+
+  .spots {
+    margin-top: 1rem;
+    margin-bottom:1rem;
+  }
+  .conditions{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:1rem;
+    margin-top:1rem;
+  }
+
+  .advantages {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  .advan_card {
+    padding: 2rem 1.5rem;
+    height: auto;
+  }
+
+  .icon {
+    width: 70px;
+    height: 70px;
+    font-size: 30px;
+    margin-bottom: 2rem;
+  }
+
+  .title_card {
+    font-size: 1.3rem;
+  }
+
+  .paragraph_card {
+    font-size: 0.9rem;
+  }
+
+  .advan_tag {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+  }
+ 
+  
+  .join-btn {
+  width: 100%;      
+}
+.cond{
+  margin-bottom:3rem;
+}
+.join{
+  display:flex;
+  align-items:flex-start;
+  width:90%;
+}
+  
+}
+
