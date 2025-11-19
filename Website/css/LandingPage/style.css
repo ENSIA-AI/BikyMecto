@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Alata&family=Montserrat:ital,wght@0,700;0,800;1,700&display=swap');
+
+/* Color Themes and variables */
+:root {
+  /* BikyMecto Color Palette */
+  --accent-yellow: #f1ffc6;
+  --gradient-start: #f0ffaa;
+  --gradient-end: #00552d;
+  --main-green: #00552d;
+  --accent-text: #93e28a;
+  --text-black: #000000;
+  --text-white: #ffffff;
+
+  /* Theme Variables */
+  --font-size: 16px;
+  --background: #f1ffc6;
+  --secondary-background: #f8ffe3;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #00552d;
+  --primary-foreground: #ffffff;
+  --secondary: #93e28a;
+  --secondary-foreground: #000000;
+  --muted: #f0ffaa;
+  --muted-foreground: #23704c;
+  --accent: #f1ffc6;
+  --accent-foreground: #00552d;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: var(--main-green);
+  --input-background: #ffffff;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #00552d;
+  --radius: 0.625rem;
+}
+
+/* Base style */
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+  outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Alata', sans-serif;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  color: var(--main-green);
+  line-height: 1.3;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+p, label, input, textarea, button {
+  font-family: 'Alata', sans-serif;
+  font-size: 1rem;
+  font-weight: var(--font-weight-normal);
+  line-height: 1.5;
+  color: var(--text-black);
+}
+
+button {
+  font-weight: var(--font-weight-medium);
+}
+
+.button-primary,
+.how-it-works__btn {
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--primary);
+  color: var(--text-white);
+  padding: 0.85rem 2.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.button-primary:hover,
+.button-primary:focus-visible,
+.how-it-works__btn:hover,
+.how-it-works__btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 85, 45, 0.25);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
