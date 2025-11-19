@@ -1,0 +1,67 @@
+
+.how-it-works {
+    background-color: var(--background);
+    padding: clamp(3rem, 8vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.how-it-works__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.how-it-works__intro {
+    max-width: 600px;
+    margin: 0.75rem auto 2rem;
+    color: color-mix(in srgb, var(--text-black) 70%, transparent);
+}
+
+.how-it-works__cards {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    margin-bottom: 2rem;
+}
+
+.how-it-works__card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    background-color: var(--card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    min-height: 220px;
+}
+
+.how-it-works__step {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: var(--text-white);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.how-it-works__card h3 {
+    color: var(--main-green);
+}
+
+.how-it-works__card p {
+    color: color-mix(in srgb, var(--text-black) 70%, transparent);
+}
+
+.how-it-works__btn {
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    .how-it-works__card {
+        padding: 1.5rem;
+    }
+}
+

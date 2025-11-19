@@ -1,0 +1,100 @@
+.about {
+    background-color: var(--secondary-background);
+    padding: clamp(3rem, 8vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.about__container {
+    display: flex;
+    gap: clamp(2rem, 6vw, 4rem);
+    align-items: stretch;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about__text {
+    flex: 1 1 40%;
+}
+
+.about__eyebrow {
+    color: var(--main-green);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+}
+
+.about__text h2 {
+    color: var(--main-green);
+    margin-bottom: 1.25rem;
+}
+
+.about__text p {
+    margin-bottom: 1rem;
+    color: color-mix(in srgb, var(--text-black) 80%, transparent);
+}
+
+.about__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary);
+    color: var(--text-white);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about__cta:hover,
+.about__cta:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 85, 45, 0.2);
+}
+
+.about__stats {
+    flex: 1 1 60%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.about__card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--card);
+}
+
+.about__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--secondary);
+    color: var(--main-green);
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+}
+
+.about__metric {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--main-green);
+}
+
+.about__label {
+    color: color-mix(in srgb, var(--text-black) 70%, transparent);
+}
+
+@media (max-width: 600px) {
+    .about__container {
+        flex-direction: column;
+    }
+
+    .about__stats {
+        grid-template-columns: 1fr;
+    }
+}
