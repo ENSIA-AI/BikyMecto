@@ -90,25 +90,26 @@ form.addEventListener("submit", function (e) {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Select all headings, paragraphs, and cards
+  // Select only meaningful elements (not every single element on the page)
   const elements = document.querySelectorAll(
-    "h1, h2, h3, p, .trip-details-card, .privacyInformation, .user-info-card"
+    "h1, h2, h3, p, button, img, .card, .ride-card, form, .section"
   );
 
-  // Add 'reveal' class to all elements for initial hidden state
+  // Add initial 'reveal' class
   elements.forEach((el, i) => {
     el.classList.add("reveal");
-    el.style.transitionDelay = (i * 0.05) + "s"; // optional stagger effect
+    el.style.transitionDelay = (i * 0.015) + "s"; // faster stagger effect
   });
 
-  // IntersectionObserver to trigger animation on scroll
+  // Faster triggering IntersectionObserver
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add("show");
+        observer.unobserve(entry.target); // stop observing once shown → faster
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.1 }); // slightly higher threshold = quicker reveal
 
   elements.forEach(el => observer.observe(el));
 });

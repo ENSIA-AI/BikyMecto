@@ -11,9 +11,10 @@
 }
 .Create h1 {
   font-weight:var(font-weight-title);
-  font-size:var(--font-size-title);
+  font-size:35px;
   color: var(--main-green);
   margin-bottom: 10px;
+
 }
 
 .Create p {
@@ -90,7 +91,7 @@ small{
 .privacyInformation{
   background-color: #eafa9aff;
   border : 2.5px solid #199839ff;
-  padding:0.2rem 0.5rem;
+  padding:1rem 2rem;
   margin-top: 40px;
   margin-left: auto;
   margin-right: auto;
@@ -115,7 +116,7 @@ small{
   transition:background-color 0.1s ease;
 }
 .buttons .cancel{
-  width:10%;
+  width:20%;
   background-color:var(--accent-yellow);
   color:var(--main-green);
   border-radius:var(--radius);
