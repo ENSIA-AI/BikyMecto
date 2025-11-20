@@ -21,8 +21,8 @@ font-family: 'Alata', sans-serif;
 }
 #services .content h1 {
     font-family: 'Montserrat', sans-serif;
-    font-weight: 800;
-    color: #009426;
+    font-weight: var(--title-weight);
+    color: var(--main-green);
     line-height: 1.3;
     font-size: 40px;
 }
@@ -31,14 +31,14 @@ font-family: 'Alata', sans-serif;
     font-size: var(--text-base);
     font-weight: var(--font-weight-normal);
     line-height: 1.6;
-    color: #000000;
+    color: var(--text-black);
 }
 #services .our-bikes {
     margin-bottom: 3rem;
     margin: 81px 30px;
 }
 #services .our-bikes .box {
-    background-color: white;
+    background-color: var(--card);
     display: flex;
     align-items: center;
     justify-content: start;
@@ -47,17 +47,17 @@ font-family: 'Alata', sans-serif;
     border-radius: var(--radius);
     padding: 2px 15px;
     margin-bottom: 30px;
-    border: 1px solid rgba(0, 128, 0, 0.1);
+    border: 1px solid rgba(0, 85, 45, 0.1);
     box-shadow: var(--shadow-md);
-    transition: all 0.3s ease;
+    transition: var(--transition);
     
 }
 #services .our-bikes .box:hover {
     
     transform: translateY(-6px);
     box-shadow: var(--shadow-lg);
-    background: linear-gradient(180deg, #ffffff, #f9fff9);
-    border-color: var(--brand-green);
+    background: linear-gradient(180deg, var(--card), var(--secondary-background));
+    border-color: var(--main-green);
 }
 #services .our-bikes .box img{
     height: 260px;
@@ -68,7 +68,7 @@ font-family: 'Alata', sans-serif;
 
 #services .our-bikes .box .text h3, span{
     font-family: 'Montserrat', sans-serif;
-    color: #009426;
+    color: var(--main-green);
     line-height: 1.3;
     font-size: 24px;
 }
@@ -87,8 +87,8 @@ font-family: 'Alata', sans-serif;
     top: 60px;
 }
 #services .our-bikes .box .text .city-bike{
-    background-color: #009426;
-    color: white;
+    background-color: var(--main-green);
+    color: var(--text-white);
     width: fit-content;
     border-radius: 10px;
     font-size: 12px;
@@ -106,10 +106,10 @@ font-family: 'Alata', sans-serif;
     
 }
 #services .our-bikes .box .text .features p{
-    background-color:  #f0ffaa;
+    background-color: var(--muted);
     padding: 8px 10px;
     border-radius: 25px;
-    color: #00552d;
+    color: var(--main-green);
 
 }
 #services .our-bikes .box .text button{
@@ -117,17 +117,17 @@ font-family: 'Alata', sans-serif;
     border-radius: 12px;
     margin-bottom: 20px;
     box-shadow: var(--shadow-md);
-    color: white;
-    font-weight: 600;
-    transition: 0.5s;
-    background: linear-gradient(135deg, var(--brand-green), var(--gradient-end));
+    color: var(--text-white);
+    font-weight: var(--font-weight-medium);
+    transition: var(--transition);
+    background: linear-gradient(135deg, var(--main-green), var(--gradient-end));
     border: none;
 
 }
 #services .our-bikes .box .text button:hover {
-    background-color: #00552d;
+    background-color: var(--main-green);
     box-shadow: var(--shadow-hover);
-    background: linear-gradient(135deg, #00c66a, #00994f);
+    background: linear-gradient(135deg, var(--accent-text), var(--main-green));
 }
 
  #services .FEAUTURES {
@@ -137,11 +137,11 @@ font-family: 'Alata', sans-serif;
     margin: 20px 30px;
 }
 #services .FEAUTURES .box {
-    background-color: white;
+    background-color: var(--card);
     text-align: center;
     border:none ;
     padding: 34px 15px 20px;
-    transition: all 0.3s ease; 
+    transition: var(--transition); 
     cursor: pointer;
     position: relative;
     border-radius: 40px;
@@ -182,11 +182,11 @@ font-family: 'Alata', sans-serif;
     height: 65px;
     margin: 0 auto 3rem;
     border-radius: 20px;
-    background: linear-gradient(160deg, var(--brand-green), var(--gradient-end));
+    background: linear-gradient(160deg, var(--main-green), var(--gradient-end));
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: var(--text-white);
     box-shadow: 0 0 20px 15px rgba(0, 153, 50, 0.25);
 
     overflow: hidden;
@@ -217,7 +217,7 @@ font-family: 'Alata', sans-serif;
     font-size: 14px;
 } 
 .FEAUTURES .box:hover {
-    background: #92adcb; 
+    background: var(--secondary-background); 
     transform: translateY(-10px) scale(1.05);
     /* box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);  */
     box-shadow: 0 30px 35px rgba(0, 153, 79, 0.25);

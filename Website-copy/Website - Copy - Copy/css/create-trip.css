@@ -12,7 +12,7 @@
 .Create h1 {
   font-weight:var(font-weight-title);
   font-size:var(--font-size-title);
-  color: var(--brand-green);
+  color: var(--main-green);
   margin-bottom: 10px;
 }
 
@@ -22,8 +22,8 @@
 }
 .Create-Information-Card{
   border-radius:var(--radius);
-  border:3px solid var(--brand-green);
-  background-color:white;
+  border:3px solid var(--main-green);
+  background-color:var(--card);
   padding:24px 32px;
   width:60%;
   text-align:left;
@@ -59,7 +59,7 @@ label {
 }
 input{
   border-radius:var(--radius);
-  border:2.5px solid var(--brand-green);
+  border:2.5px solid var(--main-green);
   padding:0.5rem 0.75rem;
 }
 input:focus {
@@ -105,8 +105,8 @@ small{
 }
 .buttons .create{
   width:90%;
-  background-color:var(--brand-green);
-  color:white;
+  background-color:var(--main-green);
+  color:var(--text-white);
   border:none;
   border-radius:var(--radius);
   padding:10px;
@@ -117,7 +117,7 @@ small{
 .buttons .cancel{
   width:10%;
   background-color:var(--accent-yellow);
-  color:#009426;
+  color:var(--main-green);
   border-radius:var(--radius);
   padding:10px;
   cursor: pointer;
