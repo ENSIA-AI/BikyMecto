@@ -340,15 +340,15 @@ textarea {
     height: auto;
     overflow-y: visible;
   }
-  .checkbox{
-  display: flex;
-    align-items: flex-start;
-    flex-wrap: nowrap;
-    font-size: 0.9rem;
-    
-  }
-  #agree{
-    padding:-2rem;
+  .checkbox {
+    display: flex;
+    align-items: flex-start ;
+    justify-content: flex-start ;
+    gap: 10px;
+    margin: 0;
+    text-align: left;
+    flex-direction: row;
+    gap:3px;
   }
 }
 .input-group input {
