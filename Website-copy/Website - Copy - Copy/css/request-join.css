@@ -5,8 +5,8 @@
   
 }
 .Request h1 {
-  font-weight:var(--font-weight-title);
-  font-size:var(--font-size-title);
+  font-weight:800px;
+  font-size:35px;
   color: var(--main-green);
   margin-bottom: 10px;
 }
@@ -206,7 +206,7 @@ textarea {
   margin-bottom:1rem;
 }
 .user-info-card {
-  height:550px;
+  height:635px;
   overflow-y: auto;
 }
 .input-group {
