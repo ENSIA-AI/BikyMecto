@@ -9,13 +9,23 @@
 
     body {
       /* background: linear-gradient(135deg, #00552d 0%, #003d20 50%, #001a0f 100%); */
-        background: linear-gradient(135deg, #f1ffc6 0%, #d9e6a8 50%, #bfcf8d 100%);
+        background: linear-gradient(135deg, var(--background) 0%, var(--secondary-background) 50%, var(--muted) 100%);
 
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .page-wrapper {
+      flex: 1;
+      display: flex;
       align-items: center;
       justify-content: center;
-      overflow-x: hidden;
+      padding: 2rem 0;
+      position: relative;
+      z-index: 10;
+      width: 100%;
     }
 
     .background {
@@ -24,7 +34,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      z-index: 1;
+      z-index: 0;
       pointer-events: none;
     }
 
@@ -42,7 +52,7 @@
     .glow-circle {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 148, 38, 0.3) 0%, transparent 70%);
+      background: radial-gradient(circle, color-mix(in srgb, var(--main-green) 30%, transparent) 0%, transparent 70%);
       animation: float 8s ease-in-out infinite;
     }
 
@@ -91,6 +101,7 @@
       gap: 40px;
       align-items: stretch; 
       justify-content: center;
+      margin: 0 auto;
     }
 
     .branding-card {
@@ -318,6 +329,10 @@
 
   
     @media (max-width: 600px) {
+      .page-wrapper {
+        padding: 1rem 0;
+      }
+
       .container {
         flex-direction: column;
         gap: 20px;

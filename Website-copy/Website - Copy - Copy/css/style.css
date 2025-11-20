@@ -37,6 +37,16 @@
   --font-weight-normal: 400;
   --ring: #00552d;
   --radius: 0.625rem;
+
+  /* Additional Variables for Consistency */
+  --brand-green: #00552d;
+  --text-base: 1rem;
+  --title-weight: 800;
+  --transition: all 0.3s ease;
+  --shadow-sm: 0 2px 4px rgba(0, 85, 45, 0.1);
+  --shadow-md: 0 4px 8px rgba(0, 85, 45, 0.15);
+  --shadow-lg: 0 8px 16px rgba(0, 85, 45, 0.2);
+  --shadow-hover: 0 12px 24px rgba(0, 85, 45, 0.25);
 }
 
 /* Base style */
