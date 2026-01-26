@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ride Requests</title>
+  <link rel="icon" href="../assets/icons/Abstract_Green.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Montserrat:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/find-ride.css">
+  <link rel="stylesheet" href="../css/NavBar.css">
+  <link rel="stylesheet" href="../css/Footer.css">
+  <link rel="stylesheet" href="../css/loading.css">
+  <script src="../js/script-find.js"></script>
+</head>
+
+<body>
+  <!-- Loading Animation -->
+  <div id="loading-overlay" class="loading-overlay">
+      <div class="loading-container">
+          <div class="loading-spinner">
+              <svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg">
+                  <circle class="bike-wheel" cx="25" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                  <circle cx="25" cy="50" r="2" fill="currentColor"/>
+                  <circle class="bike-wheel" cx="75" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                  <circle cx="75" cy="50" r="2" fill="currentColor"/>
+                  <path d="M25 50 L45 30 L65 50 L75 50" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M75 50 L80 40" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  <path d="M80 40 L85 38 L85 42 Z" fill="currentColor"/>
+                  <path d="M45 30 L40 20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  <path d="M40 20 L50 20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  <circle cx="50" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="50" cy="50" r="2" fill="currentColor"/>
+                  <path d="M50 50 L75 50" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="2,2"/>
+              </svg>
+          </div>
+          <div class="loading-text">Loading...</div>
+      </div>
+  </div>
+
+  <!-- Navigation Bar section -->
+    <nav class="navbar">
+        <div class="NavBar">
+            <div class="logo">
+                <a href="Landing.html"><img src="../assets/icons/Logo.png" alt="BikyMecto Logo"></a>
+            </div>
+            <div class="NavBar_toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="NavBar_Menu">
+                <li class="NavBar_item">
+                    <a href="./Landing.html" class="NavBar_link">Home</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./Landing.html" class="NavBar_link">About Us</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./howitworks.html" class="NavBar_link">How It Works</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./services.html" class="NavBar_link">Services</a>
+                </li>
+                <li class="NavBar_btn">
+                    <a href="./NewestLogIn.html" class="Button">Log in</a>
+                    <a href="./NewestSignup.html" class="Button2">Sign Up</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+  <div class="blur-header"></div>
+  <section class="Co-Op_Rides">
+    <h1>Co-Op Rides</h1>
+    <p>Join existing rides or create your own trip. Share the journey, split costs, and<br>make new friends!</p>
+    <button class="create-trip" onclick="window.location.href='create-trip.html';">
+      <span class="material-symbols-outlined">add_2</span>
+      Create New Trip
+    </button>
+
+    <div class="cards">
+      <div class="ride-card">
+        <div class="profile">
+          <div class="subprofile">
+            <div class="avatar">AM</div>
+            <div class="info">
+              <div class="name">Adam Miller</div>
+              <div class="age">32 years old</div>
+              <div class="rating"><i class="fa-solid fa-star" style="color: gold; font-size: 18px;"></i>4.9</div>
+            </div>
+          </div>
+          <div class="spots">3 spots available</div>
+        </div>
+
+        <div class="trip-info">
+          <div class="trip-title">Downtown to Riverside Park</div>
+          <div class="trip-details">
+            <p><span class="material-symbols-outlined">location_on</span>Starting from: <br>Main Street Plaza</p>
+            <p><span class="material-symbols-outlined">calendar_month</span>Oct 14, 2025</p>
+            <p><span class="material-symbols-outlined">schedule</span>08:30 AM • 1h 15min</p>
+          </div>
+        </div>
+
+        <div class="conditions">
+          <div class="cond">
+            <h3>Conditions:</h3>
+            <p>Friendly group ride, moderate pace, quick coffee stop on the way</p>
+          </div>
+          <div class="join">
+            <button class="join-btn" onclick="window.location.href='request-join.html';" >Request to Join</button>
+          </div>
+        </div>
+      </div>
+
+    
+      <div class="ride-card">
+        <div class="profile">
+          <div class="subprofile">
+            <div class="avatar">MC</div>
+            <div class="info">
+              <div class="name">Mike Chen</div>
+              <div class="age">35 years old</div>
+              <div class="rating"><i class="fa-solid fa-star" style="color: gold; font-size: 20px;"></i>4.7</div>
+            </div>
+          </div>
+          <div class="spots">1 spot available</div>
+        </div>
+
+        <div class="trip-info">
+          <div class="trip-title">University Campus to Downtown</div>
+          <div class="trip-details">
+            <p><span class="material-symbols-outlined">location_on</span>Starting from: University Main Gate</p>
+            <p><span class="material-symbols-outlined">calendar_month</span>Oct 15, 2025</p>
+            <p><span class="material-symbols-outlined">schedule</span>07:30 AM • 45 minutes</p>
+          </div>
+        </div>
+
+        <div class="conditions">
+          <div class="cond">
+            <h3>Conditions:</h3>
+            <p>Fast-paced commute, punctual riders preferred</p>
+          </div>
+          <div class="join">
+            <button class="join-btn" onclick="window.location.href='request-join.html';" >Request to Join</button>
+          </div>
+        </div>
+      </div>
+
+    
+      <div class="ride-card">
+        <div class="profile">
+          <div class="subprofile">
+            <div class="avatar">LN</div>
+            <div class="info">
+              <div class="name">Lina Novak</div>
+              <div class="age">26 years old</div>
+              <div class="rating"><i class="fa-solid fa-star" style="color: gold; font-size: 20px;"></i>5.0</div>
+            </div>
+          </div>
+          <div class="spots">2 spots available</div>
+        </div>
+
+        <div class="trip-info">
+          <div class="trip-title">Old Town to City Library</div>
+          <div class="trip-details">
+            <p><span class="material-symbols-outlined">location_on</span>Starting from: Green Square</p>
+            <p><span class="material-symbols-outlined">calendar_month</span>Oct 16, 2025</p>
+            <p><span class="material-symbols-outlined">schedule</span>10:00 AM • 1 hour</p>
+          </div>
+        </div>
+
+        <div class="conditions">
+          <div class="cond">
+            <h3>Conditions:</h3>
+            <p>Relaxed morning ride, quiet route through park paths</p>
+          </div>
+          <div class="join">
+            <button class="join-btn" onclick="window.location.href='request-join.html';" >Request to Join</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ride-card">
+        <div class="profile">
+          <div class="subprofile">
+            <div class="avatar">EK</div>
+            <div class="info">
+              <div class="name">Ethan King</div>
+              <div class="age">29 years old</div>
+              <div class="rating"><i class="fa-solid fa-star" style="color: gold; font-size: 20px;"></i>4.6</div>
+            </div>
+          </div>
+          <div class="spots">4 spots available</div>
+        </div>
+
+        <div class="trip-info">
+          <div class="trip-title">Seaside Road to Lighthouse Point</div>
+          <div class="trip-details">
+            <p><span class="material-symbols-outlined">location_on</span>Starting from: Ocean Boulevard</p>
+            <p><span class="material-symbols-outlined">calendar_month</span>Oct 17, 2025</p>
+            <p><span class="material-symbols-outlined">schedule</span>05:45 PM • 1h 30min</p>
+          </div>
+        </div>
+
+        <div class="conditions">
+          <div class="cond">
+            <h3 class="consitions-title">Conditions:</h3>
+            <p>Evening ride, scenic route, chill atmosphere</p>
+          </div>
+          <div class="join">
+            <button class="join-btn" onclick="window.location.href='request-join.html';" >Request to Join</button>
+          </div>
+        </div>
+      </div>
+        <h2 class="why-choose-us">Why Choose Us?</h2>
+        <p>Experience the future of cycling</p>
+
+      <div class="advantages">
+        <div class="advan_card">
+          <div class="icon"><span class="material-symbols-outlined">group</span></div>
+          <div class="title_card">Build Community</div>
+          <p class="paragraph_card">Meet fellow cycling enthusiasts and make lasting connections</p>
+          <div class="match-rate">
+            <span class="material-symbols-outlined">stars</span>
+            <span>95% Match Rate</span>
+          </div>
+        </div>
+
+        <div class="advan_card">
+          <div class="icon"><span class="material-symbols-outlined">schedule</span></div>
+          <div class="title_card">Save Time</div>
+          <p class="paragraph_card">Find rides that match your schedule and route</p>
+          <div class="match-rate">
+            <span class="material-symbols-outlined">stars</span>
+            <span>95% Match Rate</span>
+          </div>
+        </div>
+
+        <div class="advan_card">
+          <div class="icon"><span class="material-symbols-outlined">location_on</span></div>
+          <div class="title_card">Share Costs</div>
+          <p class="paragraph_card">Split rental and travel expenses with your co-riders</p>
+          <div class="match-rate">
+            <span class="material-symbols-outlined">stars</span>
+            <span>95% Match Rate</span>
+          </div>
+        </div>
+    </div>
+  </section>
+  <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__top">
+            <!-- Brand blurb -->
+            <div class="footer__brand">
+                <a href="Landing.html" class="footer__logo" aria-label="BikyMecto home">
+                    <img src="../assets/icons/Logo.png" alt="BikyMecto logo">
+                </a>
+                <p class="footer__tagline">
+                    Your eco-friendly bike rental and ride-sharing platform. Join us in making transportation sustainable and fun!
+                </p>
+            </div>
+
+            <!-- Primary footer navigation -->
+            <nav class="footer__nav" aria-label="Footer navigation">
+                <ul class="footer__list">
+                    <li><a href="./Landing.html">Home</a></li>
+                    <li><a href="./howitworks.html">How It Works</a></li>
+                    <li><a href="./services.html">Rent a Bike</a></li>
+                    <li><a href="./find-ride.html">Co-Op Rides</a></li>
+                </ul>
+            </nav>
+
+            <!-- Contact details -->
+            <div class="footer__contact">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>
+                        <span class="footer__icon" aria-hidden="true">✉</span>
+                        <a href="mailto:bikymecto@gmail.com">bikymecto@gmail.com</a>
+                    </li>
+                    <li>
+                        <span class="footer__icon" aria-hidden="true">☎</span>
+                        <a href="tel:+15551234567">+1 (555) 123-4567</a>
+                    </li>
+                    <li>
+                        <span class="footer__icon" aria-hidden="true">📍</span>
+                        <address>123 Green Street, Eco City</address>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="footer__divider" aria-hidden="true">
+
+        <div class="footer__bottom">
+            <p>© 2025 BikyMecto. All rights reserved.</p>
+        </div>
+    </footer>
+
+<script src="../js/auth.js"></script>
+<script src="../js/LandingPage/NavBar.js"></script>
+<script src="../js/loading.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+
+.contact {
+    background-color: var(--background);
+    padding: clamp(3rem, 8vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.contact__container {
+    max-width: 720px;
+    margin: 0 auto;
+    background-color: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+.contact__container h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.contact__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.contact__container input,
+.contact__container textarea {
+    width: 100%;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    margin-top: 0.5rem;
+    background-color: var(--input-background);
+}
+
+.contact__submit {
+    margin-top: 1rem;
+    width: 100%;
+}
+
+.contact__status {
+    margin-top: 0.75rem;
+    color: var(--main-green);
+    font-weight: var(--font-weight-medium);
+}
+
+@media (max-width: 600px) {
+    .contact__row {
+        grid-template-columns: 1fr;
+    }
+}
+

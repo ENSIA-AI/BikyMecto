@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/services.css">
+    <title>Services</title>
+    <link rel="icon" href="../assets/icons/Abstract_Green.png" type="image/png">
+    <link rel="stylesheet" href="../css/NavBar.css">
+    <link rel="stylesheet" href="../css/Footer.css">
+    <link rel="stylesheet" href="../css/loading.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-container">
+            <div class="loading-spinner">
+                <svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="bike-wheel" cx="25" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                    <circle cx="25" cy="50" r="2" fill="currentColor"/>
+                    <circle class="bike-wheel" cx="75" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                    <circle cx="75" cy="50" r="2" fill="currentColor"/>
+                    <path d="M25 50 L45 30 L65 50 L75 50" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M75 50 L80 40" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M80 40 L85 38 L85 42 Z" fill="currentColor"/>
+                    <path d="M45 30 L40 20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M40 20 L50 20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <circle cx="50" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="50" cy="50" r="2" fill="currentColor"/>
+                    <path d="M50 50 L75 50" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="2,2"/>
+                </svg>
+            </div>
+            <div class="loading-text">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar section -->
+    <nav class="navbar">
+        <div class="NavBar">
+            <div class="logo">
+                <a href="Landing.html"><img src="../assets/icons/Logo.png" alt="BikyMecto Logo"></a>
+            </div>
+            <div class="NavBar_toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="NavBar_Menu">
+                <li class="NavBar_item">
+                    <a href="./Landing.html" class="NavBar_link">Home</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./Landing.html#About" class="NavBar_link">About Us</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./howitworks.html" class="NavBar_link">How It Works</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./services.html" class="NavBar_link">Services</a>
+                </li>
+                <li class="NavBar_btn">
+                    <a href="./NewestLogIn.html" class="Button">Log in</a>
+                    <a href="./NewestSignup.html" class="Button2">Sign Up</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <section id="services">
+        <div class="content">
+            <h1>Rent a Bike</h1>
+            <p>Choose from our wide selection of bikes. From city cruisers to mountain bikes, we have the perfect ride for your journey.</p>
+        </div>
+        <div class="our-bikes">
+            <div class="box">
+                <img src="../assets/images/r1.jpg" alt="">
+                <div class="text">
+                    <h3>City Cruiser</h3>
+                    <span>$5</span>
+                    <span class="perHour">per hour</span>
+                    <p class="city-bike">City Bike</p>
+                    <p>Perfect for urban commuting with comfortable seating and smooth ride.</p>
+                    <h4>Features:</h4>
+                    <div class="features">
+                        <p>Comfortable seat</p>
+                        <p>Basket included</p>
+                        <p>City-friendly gears</p>
+                    </div>
+                    <button onclick="window.location.href='rent.html'">Choose This Bike</button>
+                </div>
+            </div>
+            <div class="box">
+                <img src="../assets/images/r2.jpg" alt="">
+                <div class="text">
+                    <h3>Mountain Explorer</h3>
+                    <span>$8</span>
+                    <span class="perHour">per hour</span>
+                    <p class="city-bike">Mountain Bike</p>
+                    <p>Rugged and reliable for off-road adventures and challenging terrains.</p>
+                    <h4>Features:</h4>
+                    <div class="features">
+                        <p>Suspension system</p>
+                        <p>All-terrain tires</p>
+                        <p>21-speed gears</p>
+                    </div>
+                    <button onclick="window.location.href='rent.html'">Choose This Bike</button>
+                </div>
+            </div>
+            <div class="box">
+                <img src="../assets/images/r3.jpg" alt="">
+                <div class="text">
+                    <h3>E-Bike Pro</h3>
+                    <span>$12</span>
+                    <span class="perHour">per hour</span>
+                    <p class="city-bike">Electric Bike</p>
+                    <p>Electric-powered bike for effortless long-distance rides.</p>
+                    <h4>Features</h4>
+                    <div class="features">
+                        <p>50km range</p>
+                        <p>Pedal assist</p>
+                        <p>USB charging port</p>
+                    </div>
+                    <button onclick="window.location.href='rent.html'">Choose This Bike</button>
+                </div>
+            </div>
+            <div class="box">
+                <img src="../assets/images/r4.jpg" alt="">
+                <div class="text">
+                    <h3>Speed Racer</h3>
+                    <span>$10</span>
+                    <span class="perHour">per hour</span>
+                    <p class="city-bike">Road Bike</p>
+                    <p>ightweight and aerodynamic for speed enthusiasts.</p>
+                    <h4>Features:</h4>
+                    <div class="features">
+                        <p>Carbon frame</p>
+                        <p>Drop handlebars</p>
+                        <p>18-speed gears</p>
+                    </div>
+                    <button onclick="window.location.href='rent.html'">Choose This Bike</button>
+                </div>
+            </div>
+            <div class="box">
+                <img src="../assets/images/r5.jpg" alt="">
+                <div class="text">
+                    <h3>Comfort Plus</h3>
+                    <span>$6</span>
+                    <span class="perHour">per hour</span>
+                    <p class="city-bike">Cruiser Bike</p>
+                    <p>Leisurely rides with maximum comfort and style.</p>
+                    <h4>Features:</h4>
+                    <div class="features">
+                        <p>Wide seat</p>
+                        <p>Upright position</p>
+                        <p>Smooth tires</p>
+                    </div>
+                    <button onclick="window.location.href='rent.html'">Choose This Bike</button>
+                </div>
+            </div>
+            <div class="box">
+                <img src="../assets/images/r6.jpg" alt="">
+                <div class="text">
+                    <h3>Hybrid Voyager</h3>
+                    <span>$7</span>
+                    <span class="perHour">per hour</span>
+                    <p class="city-bike">Hybrid Bike</p>
+                    <p>Versatile bike suitable for both city streets and light trails.</p>
+                    <h4>Features:</h4>
+                    <div class="features">
+                        <p>Adjustable seat</p>
+                        <p>Multi-terrain capable</p>
+                        <p>Luggage rack</p>
+                    </div>
+                    <button onclick="window.location.href='rent.html'">Choose This Bike</button>
+                </div>
+            </div>
+        </div>
+        <div class="FEAUTURES">
+            <div class="box">
+                <div class="icon"><i class="fa-regular fa-clock"></i></div>
+                <h2>Flexible Hours</h2>
+                <p>Rent for as long as you need</p>
+            </div>
+            <div class="box">
+                <div class="icon"><i class="fa-solid fa-person-biking"></i></div>
+                <h2>Well Maintained</h2>
+                <p>Regular servicing & checks</p>
+            </div>
+            <div class="box">
+                <div class="icon"><i class="fa-solid fa-battery-empty"></i></div>
+                <h2>E-Bikes Available</h2>
+                <p>Pedal-assist options</p>
+            </div>
+            <div class="box">
+                <div class="icon"><i class="fa-solid fa-gauge-simple"></i></div>
+                <h2>All Skill Levels</h2>
+                <p>From beginners to pros</p>
+            </div>
+        </div>
+
+    </section>
+
+<!-- Footer -->
+    <footer class="footer">
+        <div class="footer__top">
+            <!-- Brand blurb -->
+            <div class="footer__brand">
+                <a href="Landing.html" class="footer__logo" aria-label="BikyMecto home">
+                    <img src="../assets/icons/Logo.png" alt="BikyMecto logo">
+                </a>
+                <p class="footer__tagline">
+                    Your eco-friendly bike rental and ride-sharing platform. Join us in making transportation sustainable and fun!
+                </p>
+            </div>
+
+            <!-- Primary footer navigation -->
+            <nav class="footer__nav" aria-label="Footer navigation">
+                <ul class="footer__list">
+                    <li><a href="./Landing.html">Home</a></li>
+                    <li><a href="./howitworks.html">How It Works</a></li>
+                    <li><a href="./services.html">Rent a Bike</a></li>
+                    <li><a href="./find-ride.html">Co-Op Rides</a></li>
+                </ul>
+            </nav>
+
+            <!-- Contact details -->
+            <div class="footer__contact">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>
+                        <span class="footer__icon" aria-hidden="true">✉</span>
+                        <a href="mailto:bikymecto@gmail.com">bikymecto@gmail.com</a>
+                    </li>
+                    <li>
+                        <span class="footer__icon" aria-hidden="true">☎</span>
+                        <a href="tel:+15551234567">+1 (555) 123-4567</a>
+                    </li>
+                    <li>
+                        <span class="footer__icon" aria-hidden="true">📍</span>
+                        <address>123 Green Street, Eco City</address>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="footer__divider" aria-hidden="true">
+
+        <div class="footer__bottom">
+            <p>© 2025 BikyMecto. All rights reserved.</p>
+        </div>
+    </footer>
+
+<script src="../js/auth.js"></script>
+<script src="../js/LandingPage/NavBar.js"></script>
+<script src="../js/loading.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+.Create{
+  align-items:center;
+  display: flex;
+  flex-direction:column;       
+  padding: 3rem 6rem;  
+}
+::placeholder{
+  color:var(--main-green);
+  font-family: 'Alata', sans-serif;
+  font-size: 14px;
+}
+.Create h1 {
+  font-weight:var(font-weight-title);
+  font-size:35px;
+  color: var(--main-green);
+  margin-bottom: 10px;
+
+}
+
+.Create p {
+  font-size: 16px;
+  margin-bottom:40px;
+}
+.Create-Information-Card{
+  border-radius:var(--radius);
+  border:3px solid var(--main-green);
+  background-color:var(--card);
+  padding:24px 32px;
+  width:60%;
+  text-align:left;
+    box-shadow:
+    0 30px 40px rgba(22, 40, 26, 0.5),
+    0 10px 20px rgba(6, 11, 7, 0);
+}
+.Create-Information-Card h2{
+  font-size:24px;
+  color:var(--brand-green);
+}
+.row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.input-group {
+  flex: 1;
+  margin-top:10px;
+  display: flex;
+  flex-direction: column;
+}
+.icon-label {
+  display: flex;
+  align-items: center;
+  gap: 6px; 
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+label {
+  margin-bottom: 5px;
+  font-size: 1rem;
+}
+input{
+  border-radius:var(--radius);
+  border:2.5px solid var(--main-green);
+  padding:0.5rem 0.75rem;
+}
+input:focus {
+  border-color: #009426 !important;
+  box-shadow: 0 0 10px rgba(0, 148, 38, 0.8);
+  outline: none;
+  transition: 0.25s ease-in-out;
+}
+
+
+.Name_Age{
+  display:flex;
+  justify-content:space-between;
+}
+.material-symbols-outlined{
+  color:var(--brand-green);
+  font-size: 20px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+small{
+  color: #595d5aff;
+  font-size:12px;
+}
+.input-group.phone{
+  margin-bottom:20px;
+}
+.privacyInformation{
+  background-color: #eafa9aff;
+  border : 2.5px solid #199839ff;
+  padding:1rem 2rem;
+  margin-top: 40px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom:20px;
+  border-radius:12px;
+}
+.buttons{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  
+}
+.buttons .create{
+  width:90%;
+  background-color:var(--main-green);
+  color:var(--text-white);
+  border:none;
+  border-radius:var(--radius);
+  padding:10px;
+  cursor: pointer;
+  font-family:Alata;
+  transition:background-color 0.1s ease;
+}
+.buttons .cancel{
+  width:20%;
+  background-color:var(--accent-yellow);
+  color:var(--main-green);
+  border-radius:var(--radius);
+  padding:10px;
+  cursor: pointer;
+  border: 2px solid #009426;
+  font-family:Alata;
+  
+}
+.buttons .create:hover{
+  background-color: var(--gradient-end)
+}
+.buttons .cancel:hover{
+  background-color:#eafa9aff;
+  color:var(--main-green);
+}
+
+@media (max-width: 600px) {
+  .Create {
+    padding: 2rem 3rem;
+  }
+
+  .Create-Information-Card {
+    width: 100%; /* Full width on small screens */
+    padding: 16px;
+  }
+
+  .row {
+    flex-direction: column; /* stack inputs vertically */
+    gap: 10px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .buttons .create,
+  .buttons .cancel {
+    width: 100%; /* full width buttons on mobile */
+    margin-bottom: 10px;
+  }
+}
+
+/* Error & Success styles */
+.input-group input {
+  border: 2px solid #ccc;
+  outline: none;
+  transition: 0.2s;
+}
+
+.input-group.error input {
+  border-color: #e74c3c;
+}
+
+.input-group.success input {
+  border-color: #2ecc71;
+}
+
+.input-group small {
+  display: none;
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.input-group.error small {
+  display: block;
+}
+
+/* Initial hidden state */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px); /* start slightly below */
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Final shown state */
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional: add horizontal slide for cards */
+.Create-Information-Card.reveal {
+  transform: translateX(-100px); /* slide in from left */
+}
+
+.Create-Information-Card.reveal.show {
+  transform: translateX(0);
+}
+
+.input-group.reveal {
+  transform: translateX(100px); /* slide in from right */
+}
+
+.input-group.reveal.show {
+  transform: translateX(0);
+}
