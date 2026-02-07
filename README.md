@@ -5,6 +5,7 @@ BikyMecto is a transportation Service made for students, in which we rent them b
 BikyMecto lets our students enjoy a stress-free journey away from school obligations and pressure.
 
 ## The 5 CRUD Services we're deploying:
+
 - Bike Rentals (Main Service)
 - Co-Op services (Shared rides etc...)
 - Enabling Accounts (Creating, deleting, etc..)
