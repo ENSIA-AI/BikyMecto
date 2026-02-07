@@ -1,0 +1,441 @@
+/* ============================================
+   NOTIFICATION SYSTEM - NAVBAR STYLES
+   Professional & Modern Design
+   ============================================ */
+
+/* Notification Wrapper & Container */
+.NavBar_notificationWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.NavBar_notification {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1.5px solid rgba(0, 85, 45, 0.1);
+}
+
+.NavBar_notification:hover {
+    background: linear-gradient(135deg, #00552d 0%, #003d1f 100%);
+    border-color: #00552d;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 85, 45, 0.2);
+}
+
+.NavBar_notification svg {
+    width: 20px;
+    height: 20px;
+    fill: #00552d;
+    transition: all 0.3s ease;
+}
+
+.NavBar_notification:hover svg {
+    fill: white;
+    transform: scale(1.1);
+}
+
+/* Notification Badge */
+.NavBar_notificationBadge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 18px;
+    height: 18px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+    border: 2px solid white;
+    animation: pulse-badge 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-badge {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.05);
+    }
+}
+
+/* Notification Dropdown */
+.NavBar_notificationDropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 380px;
+    max-height: 520px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(0, 0, 0, 0.05);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.NavBar_notificationDropdown::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    right: 20px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    transform: rotate(45deg);
+    box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.NavBar_notificationDropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* Notification Header */
+.NavBar_notificationHeader {
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-bottom: 1px solid rgba(0, 85, 45, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: #00552d;
+    flex-shrink: 0;
+}
+
+.NavBar_viewAll {
+    color: #00552d;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: white;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(0, 85, 45, 0.2);
+}
+
+.NavBar_viewAll:hover {
+    background: #00552d;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 85, 45, 0.2);
+}
+
+/* Notification Content Area */
+.NavBar_notificationContent {
+    overflow-y: auto;
+    flex: 1;
+    padding: 8px;
+}
+
+.NavBar_notificationContent::-webkit-scrollbar {
+    width: 6px;
+}
+
+.NavBar_notificationContent::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+.NavBar_notificationContent::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.NavBar_notificationContent::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Individual Notification Item */
+.NavBar_notificationItem {
+    display: flex;
+    gap: 14px;
+    padding: 14px;
+    margin-bottom: 4px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+    background: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.NavBar_notificationItem::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0, 85, 45, 0.02) 0%, rgba(0, 85, 45, 0.04) 100%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.NavBar_notificationItem:hover::before {
+    opacity: 1;
+}
+
+.NavBar_notificationItem:hover {
+    background: #f8fffe;
+    border-left-color: #00552d;
+    transform: translateX(3px);
+}
+
+.NavBar_notificationItem.unread {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border-left-color: #00552d;
+}
+
+.NavBar_notificationItem.unread::after {
+    content: '';
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    width: 8px;
+    height: 8px;
+    background: #00552d;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(0, 85, 45, 0.2);
+}
+
+/* Notification Icon Styles */
+.NavBar_notificationIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.NavBar_notificationIcon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.NavBar_notificationItem:hover .NavBar_notificationIcon::before {
+    opacity: 1;
+}
+
+.NavBar_notificationIcon svg {
+    width: 22px;
+    height: 22px;
+    color: white;
+    position: relative;
+    z-index: 1;
+}
+
+/* Type-specific icon colors */
+.NavBar_notificationIcon.request {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.NavBar_notificationIcon.accepted {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.NavBar_notificationIcon.rejected {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.NavBar_notificationIcon.pending {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.NavBar_notificationIcon.info {
+    background: linear-gradient(135deg, #00552d 0%, #003d1f 100%);
+    box-shadow: 0 4px 12px rgba(0, 85, 45, 0.3);
+}
+
+/* Notification Text Content */
+.NavBar_notificationText {
+    flex: 1;
+    min-width: 0;
+}
+
+.NavBar_notificationTitle {
+    font-weight: 600;
+    font-size: 14px;
+    color: #1e293b;
+    margin-bottom: 4px;
+    line-height: 1.4;
+}
+
+.NavBar_notificationMessage {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.NavBar_notificationTime {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.NavBar_notificationTime::before {
+    content: '•';
+    color: #cbd5e1;
+}
+
+/* Empty State */
+.NavBar_notificationEmpty,
+.NavBar_notificationLoading {
+    padding: 60px 20px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.NavBar_notificationEmpty::before,
+.NavBar_notificationLoading::before {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border-radius: 50%;
+    position: relative;
+}
+
+.NavBar_notificationLoading::before {
+    animation: pulse-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-loading {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(0.95);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .NavBar_notificationDropdown {
+        width: 340px;
+        max-height: 450px;
+    }
+    
+    .NavBar_notificationItem {
+        padding: 12px;
+    }
+    
+    .NavBar_notificationIcon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .NavBar_notificationIcon svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .NavBar_notificationDropdown {
+        width: calc(100vw - 32px);
+        right: -80px;
+    }
+    
+    .NavBar_notificationHeader {
+        padding: 16px 20px;
+        font-size: 15px;
+    }
+    
+    .NavBar_viewAll {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+}
+
+/* Animation on mount */
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.NavBar_notificationDropdown.show {
+    animation: slideInFromTop 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Staggered animation for notification items */
+.NavBar_notificationItem {
+    animation: fadeInUp 0.3s ease-out backwards;
+}
+
+.NavBar_notificationItem:nth-child(1) { animation-delay: 0.05s; }
+.NavBar_notificationItem:nth-child(2) { animation-delay: 0.1s; }
+.NavBar_notificationItem:nth-child(3) { animation-delay: 0.15s; }
+.NavBar_notificationItem:nth-child(4) { animation-delay: 0.2s; }
+.NavBar_notificationItem:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

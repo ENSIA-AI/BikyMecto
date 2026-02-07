@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - BikyMecto</title>
+    <link rel="icon" href="../assets/icons/Abstract_Green.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Alata&family=Montserrat:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/NavBar.css">
+    <link rel="stylesheet" href="../css/Footer.css">
+    
+    <style>
+        .notifications-page {
+            max-width: 1000px;
+            margin: 120px auto 80px;
+            padding: 0 20px;
+            min-height: 70vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            color: var(--main-green);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .notifications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .notification-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .notification-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+        }
+
+        .notification-card.type-request {
+            border-left-color: #3b82f6;
+        }
+
+        .notification-card.type-accepted {
+            border-left-color: #10b981;
+        }
+
+        .notification-card.type-rejected {
+            border-left-color: #ef4444;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .requester-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gradient-end), var(--main-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-white);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .requester-details h3 {
+            color: var(--main-green);
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .requester-details p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .time-badge {
+            background: var(--accent);
+            color: var(--main-green);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .trip-info {
+            background: var(--secondary-background);
+            padding: 20px;
+            border-radius: calc(var(--radius) - 2px);
+            margin-bottom: 20px;
+        }
+
+        .trip-info h4 {
+            color: var(--main-green);
+            margin: 0 0 15px 0;
+            font-size: 1.1rem;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--foreground);
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-row i {
+            width: 18px;
+            color: var(--main-green);
+        }
+
+        .message-box {
+            background: #fff;
+            border-left: 3px solid #3b82f6;
+            padding: 15px;
+            border-radius: calc(var(--radius) - 2px);
+            margin-bottom: 20px;
+        }
+
+        .message-box strong {
+            display: block;
+            color: #3b82f6;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .message-box p {
+            margin: 0;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-accept {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: var(--text-white);
+        }
+
+        .btn-accept:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-reject {
+            background: var(--card);
+            color: var(--main-green);
+            border: 2px solid var(--main-green);
+        }
+
+        .btn-reject:hover {
+            background: var(--main-green);
+            color: var(--text-white);
+            transform: translateY(-2px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-state i {
+            font-size: 80px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .empty-state h2 {
+            color: var(--main-green);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--accent);
+            border-top: 4px solid var(--main-green);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideDown 0.5s ease;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            color: #065f46;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            color: #991b1b;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .notifications-page {
+                margin: 100px auto 60px;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .action-buttons {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="NavBar">
+            <div class="logo">
+                <a href="Landing.html"><img src="../assets/icons/Logo.png" alt="BikyMecto Logo"></a>
+            </div>
+            <div class="NavBar_toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="NavBar_Menu">
+                <li class="NavBar_item">
+                    <a href="./Landing.html" class="NavBar_link">Home</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./Landing.html#About" class="NavBar_link">About Us</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./howitworks.html" class="NavBar_link">How It Works</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./services.html" class="NavBar_link">Services</a>
+                </li>
+                <li class="NavBar_btn">
+                    <!-- Will be populated by NavBar.js -->
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="notifications-page">
+        <div class="page-header">
+            <h1>Trip Requests</h1>
+            <p>Manage riders who want to join your trips</p>
+        </div>
+
+        <div id="alertContainer"></div>
+
+        <div class="notifications-list" id="notificationsList">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Loading requests...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__top">
+            <div class="footer__brand">
+                <a href="Landing.html" class="footer__logo">
+                    <img src="../assets/icons/Logo.png" alt="BikyMecto logo">
+                </a>
+                <p class="footer__tagline">
+                    Your eco-friendly bike rental and ride-sharing platform.
+                </p>
+            </div>
+            <nav class="footer__nav">
+                <ul class="footer__list">
+                    <li><a href="./Landing.html">Home</a></li>
+                    <li><a href="./howitworks.html">How It Works</a></li>
+                    <li><a href="./services.html">Rent a Bike</a></li>
+                    <li><a href="./find-ride.php">Co-Op Rides</a></li>
+                </ul>
+            </nav>
+            <div class="footer__contact">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><a href="mailto:bikymecto@gmail.com">bikymecto@gmail.com</a></li>
+                    <li><a href="tel:+15551234567">+1 (555) 123-4567</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="footer__divider">
+        <div class="footer__bottom">
+            <p>© 2025 BikyMecto. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/LandingPage/NavBar.js"></script>
+    <script>
+        // Check login
+        if (!AuthManager.isLoggedIn()) {
+            window.location.href = 'NewestLogIn.html';
+        }
+
+        // Load requests
+        async function loadRequests() {
+            try {
+                const response = await fetch('../php/get-trip-requests.php');
+                const data = await response.json();
+
+                if (data.success) {
+                    displayRequests(data.requests);
+                } else {
+                    showAlert('Failed to load requests', 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Error loading requests', 'error');
+            }
+        }
+
+        function displayRequests(requests) {
+            const container = document.getElementById('notificationsList');
+
+            if (!requests || requests.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h2>No Requests</h2>
+                        <p>You don't have any trip requests at the moment</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = requests.map(req => {
+                const initials = req.requester_name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                const timeAgo = getTimeAgo(req.created_at);
+
+                return `
+                    <div class="notification-card type-request">
+                        <div class="card-header">
+                            <div class="requester-info">
+                                <div class="avatar">${initials}</div>
+                                <div class="requester-details">
+                                    <h3>${escapeHtml(req.requester_name)}</h3>
+                                    <p><i class="fas fa-birthday-cake"></i> ${req.requester_age} years old • <i class="fas fa-star" style="color: gold;"></i> ${req.rating || '5.0'}</p>
+                                </div>
+                            </div>
+                            <span class="time-badge">${timeAgo}</span>
+                        </div>
+
+                        <div class="trip-info">
+                            <h4>${escapeHtml(req.trip_title)}</h4>
+                            <div class="info-row">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${escapeHtml(req.starting_point)} → ${escapeHtml(req.destination)}</span>
+                            </div>
+                            <div class="info-row">
+                                <i class="fas fa-calendar"></i>
+                                <span>${formatDate(req.trip_date_time)}</span>
+                            </div>
+                            <div class="info-row">
+                                <i class="fas fa-users"></i>
+                                <span>${req.available_spots} spot${req.available_spots !== 1 ? 's' : ''} available</span>
+                            </div>
+                        </div>
+
+                        ${req.message ? `
+                            <div class="message-box">
+                                <strong><i class="fas fa-comment"></i> Message</strong>
+                                <p>${escapeHtml(req.message)}</p>
+                            </div>
+                        ` : ''}
+
+                        <div class="action-buttons">
+                            <button class="btn btn-reject" onclick="handleRequest(${req.request_id}, 'reject')">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                            <button class="btn btn-accept" onclick="handleRequest(${req.request_id}, 'accept')">
+                                <i class="fas fa-check"></i> Accept
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function handleRequest(requestId, action) {
+            const confirmText = action === 'accept' ? 
+                'Accept this request? The rider will receive your phone number.' : 
+                'Reject this request?';
+            
+            if (!confirm(confirmText)) return;
+
+            try {
+                const formData = new FormData();
+                formData.append('request_id', requestId);
+                formData.append('action', action);
+
+                const response = await fetch('../php/handle-request.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showAlert(
+                        action === 'accept' ? 
+                        'Request accepted! Rider has been notified.' : 
+                        'Request rejected.',
+                        'success'
+                    );
+                    setTimeout(() => loadRequests(), 1000);
+                } else {
+                    showAlert(data.message || 'Failed to process request', 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Error processing request', 'error');
+            }
+        }
+
+        function showAlert(message, type) {
+            const container = document.getElementById('alertContainer');
+            container.innerHTML = `
+                <div class="alert alert-${type}">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            setTimeout(() => container.innerHTML = '', 5000);
+        }
+
+        function getTimeAgo(timestamp) {
+            const now = new Date();
+            const time = new Date(timestamp);
+            const diff = Math.floor((now - time) / 1000);
+
+            if (diff < 60) return 'Just now';
+            if (diff < 3600) return Math.floor(diff / 60) + ' min ago';
+            if (diff < 86400) return Math.floor(diff / 3600) + ' hours ago';
+            if (diff < 604800) return Math.floor(diff / 86400) + ' days ago';
+            return time.toLocaleDateString();
+        }
+
+        function formatDate(timestamp) {
+            const date = new Date(timestamp);
+            return date.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Load on page load
+        loadRequests();
+
+        // Auto-refresh every 30 seconds
+        setInterval(loadRequests, 30000);
+    </script>
+</body>
+</html>

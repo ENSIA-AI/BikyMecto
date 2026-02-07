@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Rent eco-friendly bikes or share rides with BikyMeeto. Join our community for sustainable urban transportation!" />
+      <meta name="keywords" content="eco-friendly bike rental, ride-sharing platform, sustainable transportation, urban cycling, BikyMeeto" />
+      <meta name="robots" content="index, follow" />
+      <meta name="author" content="BikyMeeto Team" />
+      <meta property="og:title" content="BikyMeeto: Eco-Friendly Bike Rental & Ride-Sharing" />
+      <meta property="og:description" content="Join BikyMeeto to rent bikes or share rides. Sustainable, fun, and eco-friendly urban transportation!" />
+      <meta property="og:image" content="" />
+      <meta property="og:url" content="https://bikymeeto.com" />
+      <meta property="og:type" content="website" />
+      <title>BikyMeeto -RENT</title>
+
+      <link href="https://fonts.googleapis.com/css2?family=Alata&family=Montserrat:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+      <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+      <link rel="icon" type="image/x-icon" href="favicon.ico">
+      <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+      <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+      <link rel="manifest" href="site.webmanifest">
+
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+      <link rel="stylesheet" href="../css/style.css" />
+      <link rel="icon" href="../assets/icons/Abstract_Green.png" type="image/png">
+      <link rel="stylesheet" href="../css/NavBar.css">
+      <link rel="stylesheet" href="../css/Footer.css">
+      <link rel="stylesheet" href="../css/stylesRENT.css">
+      <link rel="icon" href="../assets/icons/Abstract_Green.png" type="image/png">
+
+      <!-- Leaflet -->
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+   </head>
+
+   <body>
+      <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+      <script src="../js/RENT.js"></script>
+      <header>
+         
+          <!-- Navigation Bar section -->
+    <nav class="navbar">
+        <div class="NavBar">
+            <div class="logo">
+                <a href="Landing.html"><img src="../assets/icons/Logo.png" alt="BikyMecto Logo"></a>
+            </div>
+            <div class="NavBar_toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="NavBar_Menu">
+                <li class="NavBar_item">
+                    <a href="./Landing.html" class="NavBar_link">Home</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./Landing.html" class="NavBar_link">About Us</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./howitworks.html" class="NavBar_link">How It Works</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./services.html" class="NavBar_link">Services</a>
+                </li>
+                <li class="NavBar_btn">
+                    <a href="./NewestLogIn.html" class="Button">Log in</a>
+                    <a href="./NewestSignup.html" class="Button2">Sign Up</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+      </header>
+
+      <main>
+         <h1>Complete Your Booking</h1>
+
+         <div id="maincountainer">
+            <div id="right">
+               <section class="your-section">
+                  <h2>your section</h2>
+
+                  <!-- ✅ IDs added so JS updates them -->
+                  <img id="bikeImg" src="../assets/images/IMAGES.jpg" alt="bike">
+
+                  <div class="text">
+                     <h3 id="bikeTitle">City Cruiser</h3>
+                     <p id="bikeDesc">Perfect for urban commuting with comfortable seating and smooth ride.</p>
+
+                     <div>
+                        <hr>
+                        <div class="bottom-text">
+                           <p>Hourly Rate:</p>
+                           <p class="price"><span id="hourlyRateText">$5</span>/hr</p>
+                        </div>
+                     </div>
+                  </div>
+               </section>
+
+               <section class="Plan-Your-Route">
+                  <h2>Plan Your Route</h2>
+
+                  <form class="route-info">
+                     <div>
+                        <div id="route-info">
+                           <label for="starting-point">
+                              <p><span class="material-symbols-outlined">location_on</span>Starting Point</p>
+                           </label>
+                           <div class="input-group">
+                              <input type="text" id="starting-point" name="starting_point" form="bookingForm" placeholder="Enter your starting location">
+                           </div>
+
+                           <label for="destination">
+                              <p><span class="material-symbols-outlined">location_on</span>Destination</p>
+                           </label>
+                           <div class="input-group">
+                              <input type="text" id="destination" name="destination" form="bookingForm" placeholder="Enter your destination">
+                           </div>
+                        </div>
+
+                        <button type="button" id="calculate-btn">Calculate Route</button>
+                     </div>
+
+                     <div id="map" class="map-placeholder" style="position:relative; height:300px; width:100%;"></div>
+                  </form>
+               </section>
+            </div>
+
+            <div id="left">
+               <form id="bookingForm" method="POST" action="../php/create_rental.php" novalidate>
+
+                  <!-- ✅ filled by JS from URL + DB -->
+                  <input type="hidden" id="bike_id" name="bike_id" value="">
+                  <input type="hidden" id="price_per_hour" name="price_per_hour" value="">
+
+                  <input type="hidden" id="distance_km" name="distance_km" value="">
+                  <input type="hidden" id="duration_min" name="duration_min" value="">
+
+                  <section class="Rental-Duration">
+                     <h2>Rental Duration</h2>
+                     <br>
+                     <div class="input-group">
+                        <label for="hours">Number of hours</label>
+                        <input type="number" id="hours" name="hours" placeholder="Enter the number of hours">
+                     </div>
+                  </section>
+
+                  <section class="Payment-Method">
+                     <h2>Payment Method</h2>
+                     <div class="radio-card-group">
+                        <label class="radio-card">
+                           <input type="radio" name="payment_method" value="online" checked />
+                           <span class="material-symbols-outlined">contextual_token</span>
+                           <div class="text-content">
+                              <p class="big-text">Online payment</p>
+                              <p class="small-text">Pay now with credit/debit card</p>
+                           </div>
+                        </label>
+                        <label class="radio-card">
+                           <input type="radio" name="payment_method" value="stopdesk" />
+                           <span class="material-symbols-outlined">apartment</span>
+                           <div class="text-content">
+                              <p class="big-text">Pay at stopDesk</p>
+                              <p class="small-text">Pay at the stop desk</p>
+                           </div>
+                        </label>
+                     </div>
+                     <br>
+                     <div class="content">
+                        <div class="numberinfo input-group">
+                           <label for="card-number">Card number</label>
+                           <input type="text" id="card-number" name="card_number" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div id="card-details">
+                           <div class="input-group">
+                              <label for="expiry-date">Expiry Date</label>
+                              <input type="text" id="expiry-date" name="expiry_date" placeholder="DD/MM/YYYY">
+                           </div>
+                           <div class="input-group">
+                              <label for="cvv">CVV</label>
+                              <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4">
+                           </div>
+                        </div>
+                     </div>
+                  </section>
+
+                  <section class="Cost-Summary">
+                     <h2>Cost Summary</h2>
+                     <div class="content">
+                        <div class="bottom-text">
+                           <span>Bike Rental (0 hours)</span>
+                           <span>$0.00</span>
+                        </div>
+                        <div class="bottom-text">
+                           <span>Service Fee</span>
+                           <span>$2.00</span>
+                        </div>
+                        <hr>
+                        <div class="bottom-text">
+                           <span>Total Cost</span>
+                           <span class="price">$0.00</span>
+                        </div>
+                     </div>
+                  </section>
+
+                  <button type="submit" id="final-btn">Confirm and pay</button>
+                  <small class="error-messages"></small>
+
+               </form>
+            </div>
+         </div>
+      </main>
+
+      <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+      <script src="../js/RENT.js"></script>
+
+      <footer class="footer">
+        <div class="footer__top">
+            <div class="footer__brand">
+                <a href="Landing.html" class="footer__logo" aria-label="BikyMeeto home">
+                    <img src="../assets/icons/Logo.png" alt="BikyMeeto logo">
+                </a>
+                <p class="footer__tagline">
+                    Your eco-friendly bike rental and ride-sharing platform. Join us in making transportation sustainable and fun!
+                </p>
+            </div>
+
+            <nav class="footer__nav" aria-label="Footer navigation">
+                <ul class="footer__list">
+                    <li><a href="./Landing.html">Home</a></li>
+                    <li><a href="./howitworks.html">How It Works</a></li>
+                    <li><a href="./services.html">Rent a Bike</a></li>
+                    <li><a href="./find-ride.html">Co-Op Rides</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer__contact">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><span class="footer__icon">Email</span> <a href="mailto:info@bikymeeto.com">info@bikymeeto.com</a></li>
+                    <li><span class="footer__icon">Phone</span> <a href="tel:+15551234567">+1 (555) 123-4567</a></li>
+                    <li><span class="footer__icon">Location</span> <address>123 Green Street, Eco City</address></li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="footer__divider">
+
+        <div class="footer__bottom">
+            <p>© 2025 BikyMeeto. All rights reserved.</p>
+        </div>
+      </footer>
+
+      <script src="../js/LandingPage/NavBar.js"></script>
+      <script src="../js/auth.js"></script>
+      <script src="../js/LandingPage/NavBar.js"></script>
+      
+   </body>
+</html>

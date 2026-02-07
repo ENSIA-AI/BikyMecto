@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BikyMecto</title>
+    <meta name="description" content="BikyMecto is a transportation Service made for students, in which we rent them bikes to complete their daily activities, or as we say: no more Stressia!
+    BikyMecto lets our students enjoy a stress-free journey away from school obligations and pressure.">
+    <link rel="icon" href="../assets/icons/Abstract_Green.png" type="image/png">
+    <link rel="stylesheet" href="../css/NavBar.css"> 
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/loading.css">
+    <link rel="stylesheet" href="../css/LandingPage/HeroSection.css">
+    <link rel="stylesheet" href="../css/LandingPage/AboutSection.css">
+    <link rel="stylesheet" href="../css/Footer.css">
+    <link rel="stylesheet" href="../css/LandingPage/HowItWorks.css">
+    <link rel="stylesheet" href="../css/LandingPage/RidersComments.css">
+    <link rel="stylesheet" href="../css/LandingPage/ContactUs.css">
+    <link rel="stylesheet" href="../css/notification-bell.css"> <!--I changed thiiiiiiiiiiiiiiis loooooook -->
+    </head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-container">
+            <div class="loading-spinner">
+                <svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Front Wheel -->
+                    <circle class="bike-wheel" cx="25" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                    <circle cx="25" cy="50" r="2" fill="currentColor"/>
+                    <!-- Back Wheel -->
+                    <circle class="bike-wheel" cx="75" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                    <circle cx="75" cy="50" r="2" fill="currentColor"/>
+                    <!-- Frame -->
+                    <path d="M25 50 L45 30 L65 50 L75 50" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Seat Post -->
+                    <path d="M75 50 L80 40" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <!-- Seat -->
+                    <path d="M80 40 L85 38 L85 42 Z" fill="currentColor"/>
+                    <!-- Handlebars -->
+                    <path d="M45 30 L40 20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M40 20 L50 20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <!-- Pedal Crank -->
+                    <circle cx="50" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="50" cy="50" r="2" fill="currentColor"/>
+                    <!-- Chain -->
+                    <path d="M50 50 L75 50" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="2,2"/>
+                </svg>
+            </div>
+            <div class="loading-text">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar section -->
+    <nav class="navbar">
+        <div class="NavBar">
+            <div class="logo">
+                <a href="Landing.html"><img src="../assets/icons/Logo.png" alt="BikyMecto Logo"></a>
+            </div>
+            <div class="NavBar_toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="NavBar_Menu">
+                <li class="NavBar_item">
+                    <a href="./Landing.html" class="NavBar_link">Home</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./Landing.html" class="NavBar_link">About Us</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./howitworks.html" class="NavBar_link">How It Works</a>
+                </li>
+                <li class="NavBar_item">
+                    <a href="./services.html" class="NavBar_link">Services</a>
+                </li>
+                <li class="NavBar_btn">
+                    <a href="./NewestLogIn.html" class="Button">Log in</a>
+                    <a href="./NewestSignup.html" class="Button2">Sign Up</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="main">
+        <div class="main_container">
+            <div class="main_content" id="home">
+                <h1>Ride Green, Ride Together with BikyMecto</h1>
+                <p>Rent eco-friendly bikes or share your ride with others. Make every journey sustainable and social!</p>
+                <button class="main_btn"><a href="./services.html">Rent a Bike</a></button>
+                <button class="main_btn2"><a href="./find-ride.php">Find a Ride</a></button>
+            </div>
+            <div class="main_img-container">
+                <img src="../assets/images/Bike.png" alt="A bike illustration" id="main_img">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- About us Section -->
+    <section class="about" id="About">
+        <div class="about__container">
+            <div class="about__text">
+                <p class="about__eyebrow"> </p><br>
+                <h2>About Us</h2>
+                <p>
+                    BikyMecto is your trusted partner in sustainable urban transportation. We’re passionate about making cycling
+                    accessible to everyone while building a community of eco-conscious riders.
+                </p>
+                <p>
+                    Whether you need a bike for a quick errand or want to share a journey with fellow cyclists, we’ve got you
+                    covered. Our mission is to reduce carbon footprints one ride at a time through the BikyMecto network.
+                </p>
+                <a class="about__cta" href="./howitworks.html">Learn More <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <div class="about__stats">
+                <article class="about__card">
+                    <div class="about__icon" aria-hidden="true">🚲</div>
+                    <div>
+                        <p class="about__metric">500+</p>
+                        <p class="about__label">Bikes Available</p>
+                    </div>
+                </article>
+                <article class="about__card">
+                    <div class="about__icon" aria-hidden="true">😊</div>
+                    <div>
+                        <p class="about__metric">10K+</p>
+                        <p class="about__label">Happy Riders</p>
+                    </div>
+                </article>
+                <article class="about__card">
+                    <div class="about__icon" aria-hidden="true">📍</div>
+                    <div>
+                        <p class="about__metric">50+</p>
+                        <p class="about__label">City Locations</p>
+                    </div>
+                </article>
+                <article class="about__card">
+                    <div class="about__icon" aria-hidden="true">🔒</div>
+                    <div>
+                        <p class="about__metric">100%</p>
+                        <p class="about__label">Secure & Safe</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works section -->
+    <section class="how-it-works" id="HowItWorks">
+        <div class="how-it-works__container">
+            <h2>How It Works</h2>
+            <p class="how-it-works__intro">
+                Create your account, choose the ride that fits your day, and enjoy greener journeys with BikyMecto.
+            </p>
+            <div class="how-it-works__cards" id="howItWorksCards" aria-live="polite"></div>
+            <a href="./howitworks.html" class="button-primary how-it-works__btn" style="text-decoration: none; display: inline-flex;">See Details</a>
+        </div>
+    </section>
+    
+    <!-- What our riders say section -->
+    <section class="riders" id="Riders">
+        <div class="riders__container">
+            <h2>What Our Riders Say</h2>
+            <div class="riders__list" id="ridersList" aria-live="polite"></div>
+
+            <div class="riders__form">
+                <h3>Leave a Comment</h3>
+                <form id="ridersCommentForm" novalidate>
+                    <label class="sr-only" for="commentName">Your Name</label>
+                    <input type="text" id="commentName" name="name" placeholder="Your Name" required>
+
+                    <label class="sr-only" for="commentMessage">Your comment</label>
+                    <textarea id="commentMessage" name="message" rows="3" placeholder="Your comment..." required></textarea>
+
+                    <button type="submit" class="button-primary riders__submit">Submit Comment</button>
+                </form>
+            </div>
+            
+        </div>
+    </section>
+    
+    <!-- Contact us section -->
+    <section class="contact" id="Contact">
+        <div class="contact__container">
+            <h2>Contact Us</h2>
+            <form id="contactForm" novalidate>
+                <div class="contact__row">
+                    <label class="sr-only" for="contactName">Your Name</label>
+                    <input type="text" id="contactName" name="name" placeholder="Your Name" required>
+
+                    <label class="sr-only" for="contactEmail">Your Email</label>
+                    <input type="email" id="contactEmail" name="email" placeholder="Your Email" required>
+                </div>
+                <label class="sr-only" for="contactSubject">Subject</label>
+                <input type="text" id="contactSubject" name="subject" placeholder="Subject" required>
+
+                <label class="sr-only" for="contactMessage">Your Message</label>
+                <textarea id="contactMessage" name="message" rows="4" placeholder="Your Message" required></textarea>
+
+                <button type="submit" class="button-primary contact__submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__top">
+            <!-- Brand blurb -->
+            <div class="footer__brand">
+                <a href="Landing.html" class="footer__logo" aria-label="BikyMecto home">
+                    <img src="../assets/icons/Logo.png" alt="BikyMecto logo">
+                </a>
+                <p class="footer__tagline">
+                    Your eco-friendly bike rental and ride-sharing platform. Join us in making transportation sustainable and fun!
+                </p>
+            </div>
+
+            <!-- Primary footer navigation -->
+            <nav class="footer__nav" aria-label="Footer navigation">
+                <ul class="footer__list">
+                    <li><a href="./Landing.html">Home</a></li>
+                    <li><a href="./howitworks.html">How It Works</a></li>
+                    <li><a href="./services.html">Rent a Bike</a></li>
+                    <li><a href="./find-ride.html">Co-Op Rides</a></li>
+                </ul>
+            </nav>
+
+            <!-- Contact details -->
+            <div class="footer__contact">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>
+                        <span class="footer__icon" aria-hidden="true">✉</span>
+                        <a href="mailto:bikymecto@gmail.com">bikymecto@gmail.com</a>
+                    </li>
+                    <li>
+                        <span class="footer__icon" aria-hidden="true">☎</span>
+                        <a href="tel:+15551234567">+1 (555) 123-4567</a>
+                    </li>
+                    <li>
+                        <span class="footer__icon" aria-hidden="true">📍</span>
+                        <address>123 Green Street, Eco City</address>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="footer__divider" aria-hidden="true">
+
+        <div class="footer__bottom">
+            <p>© 2025 BikyMecto. All rights reserved.</p>
+        </div>
+    </footer>
+
+<script src="../js/auth.js"></script>
+<script src="../js/LandingPage/NavBar.js"></script>
+<script src="../js/LandingPage/HowItWorks.js"></script>
+<script src="../js/LandingPage/RidersComments.js"></script>
+<script src="../js/LandingPage/ContactUs.js"></script>
+<script src="../js/loading.js"></script>
+</body>
+    
+</html>

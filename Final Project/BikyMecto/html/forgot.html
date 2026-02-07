@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<!-- forgot.html - Fixed version with path detection -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot Password - BikyMecto</title>
+  <link rel="icon" href="../assets/icons/Abstract_Green.png" type="image/png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f1ffc6 0%, #d9e6a8 50%, #bfcf8d 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .forgot-container {
+      background: #f5ffd7;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(18,66,30,0.3), 0 0 20px rgba(165,207,66,0.3);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+      position: relative;
+    }
+
+    .forgot-container h1 {
+      font-size: 30px;
+      color: #003d20;
+      margin-bottom: 20px;
+    }
+
+    .forgot-container p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      color: #003d20;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input[type="email"],
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #bcd94a;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.8);
+      color: #003d20;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    input[type="email"]:focus,
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      outline: none;
+      border-color: #a4cc3c;
+      box-shadow: 0 0 15px rgba(165,207,66,0.3);
+      background: rgba(255,255,255,0.9);
+    }
+
+    .code-input {
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 8px;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #b5e61d 0%, #8cc63f 100%);
+      color: #003d20;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(165,207,66,0.4);
+      margin-top: 10px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(165,207,66,0.6);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #e0e0e0 0%, #c0c0c0 100%);
+      color: #333;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .message {
+      font-size: 13px;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .error {
+      color: #c41e3a;
+      background: rgba(196, 30, 58, 0.1);
+      border: 1px solid rgba(196, 30, 58, 0.3);
+    }
+
+    .success {
+      color: #2d7a2d;
+      background: rgba(45, 122, 45, 0.1);
+      border: 1px solid rgba(45, 122, 45, 0.3);
+    }
+
+    .info {
+      color: #0066cc;
+      background: rgba(0, 102, 204, 0.1);
+      border: 1px solid rgba(0, 102, 204, 0.3);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #557d00;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: #3f5d00;
+      text-decoration: underline;
+    }
+
+    .spinner {
+      display: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(0, 61, 32, 0.3);
+      border-top-color: #003d20;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      margin: 10px auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .timer {
+      font-size: 13px;
+      color: #666;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .timer.active {
+      display: block;
+    }
+
+    .resend-link {
+      color: #557d00;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .resend-link:hover {
+      color: #3f5d00;
+    }
+
+    .password-requirements {
+      font-size: 12px;
+      color: #666;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .password-requirements ul {
+      margin: 5px 0 0 20px;
+    }
+
+    .password-requirements li {
+      margin: 3px 0;
+    }
+
+    .password-requirements li.valid {
+      color: #2d7a2d;
+    }
+
+    .password-requirements li.invalid {
+      color: #c41e3a;
+    }
+  </style>
+</head>
+<body>
+
+<div class="forgot-container">
+  <!-- Step 1: Enter Email -->
+  <div class="step active" id="step1">
+    <h1>Forgot Password</h1>
+    <p>Enter your email address and we'll send you a verification code.</p>
+    
+    <form id="emailForm">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+      
+      <div class="message error" id="errorMsg1"></div>
+      <div class="spinner" id="spinner1"></div>
+      
+      <button type="submit" id="sendCodeBtn">Send Verification Code</button>
+    </form>
+    
+    <a href="NewestLogIn.html" class="back-link">Back to Login</a>
+  </div>
+
+  <!-- Step 2: Enter Code -->
+  <div class="step" id="step2">
+    <h1>Enter Verification Code</h1>
+    <p>We've sent a 6-digit code to <strong id="emailDisplay"></strong></p>
+    
+    <form id="codeForm">
+      <div class="form-group">
+        <label for="code">Verification Code</label>
+        <input type="text" id="code" class="code-input" placeholder="000000" maxlength="6" required>
+      </div>
+      
+      <div class="message error" id="errorMsg2"></div>
+      <div class="message info" id="infoMsg2"></div>
+      <div class="spinner" id="spinner2"></div>
+      
+      <div class="timer" id="timer">
+        Code expires in <strong id="timeLeft">15:00</strong>
+      </div>
+      
+      <button type="submit" id="verifyCodeBtn">Verify Code</button>
+      <button type="button" class="btn-secondary" id="backToEmailBtn">Change Email</button>
+    </form>
+    
+    <p style="margin-top: 15px; font-size: 13px;">
+      Didn't receive the code? <span class="resend-link" id="resendLink">Resend</span>
+    </p>
+  </div>
+
+  <!-- Step 3: Reset Password -->
+  <div class="step" id="step3">
+    <h1>Reset Password</h1>
+    <p>Enter your new password below.</p>
+    
+    <form id="resetForm">
+      <div class="form-group">
+        <label for="newPassword">New Password</label>
+        <input type="password" id="newPassword" placeholder="Enter new password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm new password" required>
+      </div>
+
+      <div class="password-requirements">
+        <strong>Password must:</strong>
+        <ul>
+          <li id="req-length">Be at least 8 characters long</li>
+          <li id="req-match">Match in both fields</li>
+        </ul>
+      </div>
+
+      <div class="message error" id="errorMsg3"></div>
+      <div class="message success" id="successMsg3"></div>
+      <div class="spinner" id="spinner3"></div>
+      
+      <button type="submit" id="resetPasswordBtn">Reset Password</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// AUTO-DETECT BASE PATH
+function getBasePath() {
+  const currentPath = window.location.pathname;
+  const pathParts = currentPath.split('/').filter(p => p);
+  
+  // Remove the filename
+  pathParts.pop();
+  
+  // If we're in 'pages' folder, go up one level
+  if (pathParts[pathParts.length - 1] === 'pages') {
+    pathParts.pop();
+  }
+  
+  return '/' + pathParts.join('/');
+}
+
+const BASE_PATH = getBasePath();
+console.log('Detected base path:', BASE_PATH);
+
+// API ENDPOINTS - Try multiple paths
+const API_PATHS = {
+  forgot: [
+    `${BASE_PATH}/php/forgot_password_code.php`,
+    '/php/forgot_password_code.php',
+    '../php/forgot_password_code.php'
+  ],
+  verify: [
+    `${BASE_PATH}/php/verify_code.php`,
+    '/php/verify_code.php',
+    '../php/verify_code.php'
+  ],
+  reset: [
+    `${BASE_PATH}/php/reset_password_code.php`,
+    '/php/reset_password_code.php',
+    '../php/reset_password_code.php'
+  ]
+};
+
+// Try multiple paths until one works
+async function fetchAPI(paths, options) {
+  let lastError = null;
+  
+  for (const path of paths) {
+    try {
+      console.log('Trying path:', path);
+      const response = await fetch(path, options);
+      
+      if (response.ok || response.status === 400 || response.status === 401) {
+        console.log('Success with path:', path);
+        return response;
+      }
+    } catch (error) {
+      console.log('Failed path:', path, error.message);
+      lastError = error;
+    }
+  }
+  
+  throw lastError || new Error('All API paths failed');
+}
+
+// Global variables
+let userEmail = '';
+let verificationCode = '';
+let timerInterval = null;
+let timeRemaining = 15 * 60;
+
+// Get elements
+const step1 = document.getElementById('step1');
+const step2 = document.getElementById('step2');
+const step3 = document.getElementById('step3');
+
+const emailForm = document.getElementById('emailForm');
+const codeForm = document.getElementById('codeForm');
+const resetForm = document.getElementById('resetForm');
+
+const emailInput = document.getElementById('email');
+const codeInput = document.getElementById('code');
+const newPasswordInput = document.getElementById('newPassword');
+const confirmPasswordInput = document.getElementById('confirmPassword');
+
+const emailDisplay = document.getElementById('emailDisplay');
+const timeLeftDisplay = document.getElementById('timeLeft');
+const timer = document.getElementById('timer');
+
+// Utility functions
+function showMessage(element, message) {
+  element.textContent = message;
+  element.style.display = 'block';
+}
+
+function hideMessage(element) {
+  element.style.display = 'none';
+}
+
+function setLoading(button, spinner, isLoading, text = '') {
+  const originalText = button.getAttribute('data-original-text') || button.textContent;
+  if (!button.hasAttribute('data-original-text')) {
+    button.setAttribute('data-original-text', originalText);
+  }
+  
+  button.disabled = isLoading;
+  spinner.style.display = isLoading ? 'block' : 'none';
+  button.textContent = isLoading ? (text || 'Loading...') : originalText;
+}
+
+function showStep(stepToShow) {
+  [step1, step2, step3].forEach(step => step.classList.remove('active'));
+  stepToShow.classList.add('active');
+}
+
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function startTimer() {
+  timer.classList.add('active');
+  timeRemaining = 15 * 60;
+  updateTimerDisplay();
+  
+  timerInterval = setInterval(() => {
+    timeRemaining--;
+    updateTimerDisplay();
+    
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      showMessage(document.getElementById('errorMsg2'), 'Code expired. Please request a new one.');
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const minutes = Math.floor(timeRemaining / 60);
+  const seconds = timeRemaining % 60;
+  timeLeftDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timer.classList.remove('active');
+  }
+}
+
+// Step 1: Send verification code
+emailForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  const email = emailInput.value.trim();
+  const errorMsg = document.getElementById('errorMsg1');
+  const spinner = document.getElementById('spinner1');
+  const button = document.getElementById('sendCodeBtn');
+  
+  hideMessage(errorMsg);
+  
+  if (!validateEmail(email)) {
+    showMessage(errorMsg, 'Please enter a valid email address');
+    return;
+  }
+  
+  setLoading(button, spinner, true, 'Sending...');
+  
+  try {
+    const response = await fetchAPI(API_PATHS.forgot, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      userEmail = email;
+      emailDisplay.textContent = email;
+      showStep(step2);
+      startTimer();
+      codeInput.focus();
+    } else {
+      showMessage(errorMsg, data.message || 'An error occurred');
+    }
+  } catch (error) {
+    console.error('Error:', error);
+    showMessage(errorMsg, 'Cannot connect to server. Please check if PHP files are in the correct location.');
+  } finally {
+    setLoading(button, spinner, false);
+  }
+});
+
+// Step 2: Verify code
+codeForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  const code = codeInput.value.trim();
+  const errorMsg = document.getElementById('errorMsg2');
+  const spinner = document.getElementById('spinner2');
+  const button = document.getElementById('verifyCodeBtn');
+  
+  hideMessage(errorMsg);
+  hideMessage(document.getElementById('infoMsg2'));
+  
+  if (!/^\d{6}$/.test(code)) {
+    showMessage(errorMsg, 'Please enter a valid 6-digit code');
+    return;
+  }
+  
+  setLoading(button, spinner, true, 'Verifying...');
+  
+  try {
+    const response = await fetchAPI(API_PATHS.verify, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: userEmail, code: code })
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      verificationCode = code;
+      stopTimer();
+      showStep(step3);
+      newPasswordInput.focus();
+    } else {
+      showMessage(errorMsg, data.message || 'Invalid code');
+    }
+  } catch (error) {
+    console.error('Error:', error);
+    showMessage(errorMsg, 'Connection error. Please try again.');
+  } finally {
+    setLoading(button, spinner, false);
+  }
+});
+
+// Step 3: Reset password
+function validatePassword() {
+  const password = newPasswordInput.value;
+  const confirmPassword = confirmPasswordInput.value;
+  
+  let isValid = true;
+  
+  const reqLength = document.getElementById('req-length');
+  const reqMatch = document.getElementById('req-match');
+  
+  if (password.length >= 8) {
+    reqLength.classList.remove('invalid');
+    reqLength.classList.add('valid');
+  } else {
+    reqLength.classList.remove('valid');
+    reqLength.classList.add('invalid');
+    isValid = false;
+  }
+  
+  if (password && confirmPassword && password === confirmPassword) {
+    reqMatch.classList.remove('invalid');
+    reqMatch.classList.add('valid');
+  } else if (confirmPassword) {
+    reqMatch.classList.remove('valid');
+    reqMatch.classList.add('invalid');
+    isValid = false;
+  }
+  
+  return isValid;
+}
+
+newPasswordInput.addEventListener('input', validatePassword);
+confirmPasswordInput.addEventListener('input', validatePassword);
+
+resetForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  const password = newPasswordInput.value.trim();
+  const confirmPassword = confirmPasswordInput.value.trim();
+  const errorMsg = document.getElementById('errorMsg3');
+  const successMsg = document.getElementById('successMsg3');
+  const spinner = document.getElementById('spinner3');
+  const button = document.getElementById('resetPasswordBtn');
+  
+  hideMessage(errorMsg);
+  hideMessage(successMsg);
+  
+  if (password.length < 8) {
+    showMessage(errorMsg, 'Password must be at least 8 characters long');
+    return;
+  }
+  
+  if (password !== confirmPassword) {
+    showMessage(errorMsg, 'Passwords do not match');
+    return;
+  }
+  
+  setLoading(button, spinner, true, 'Resetting...');
+  
+  try {
+    const response = await fetchAPI(API_PATHS.reset, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ 
+        email: userEmail,
+        code: verificationCode,
+        password: password 
+      })
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      showMessage(successMsg, data.message);
+      
+      setTimeout(() => {
+        window.location.href = 'NewestLogIn.html';
+      }, 2000);
+    } else {
+      showMessage(errorMsg, data.message || 'Reset failed');
+    }
+  } catch (error) {
+    console.error('Error:', error);
+    showMessage(errorMsg, 'Connection error. Please try again.');
+  } finally {
+    setLoading(button, spinner, false);
+  }
+});
+
+// Other button handlers
+document.getElementById('backToEmailBtn').addEventListener('click', () => {
+  stopTimer();
+  codeInput.value = '';
+  showStep(step1);
+});
+
+document.getElementById('resendLink').addEventListener('click', async () => {
+  const infoMsg = document.getElementById('infoMsg2');
+  const errorMsg = document.getElementById('errorMsg2');
+  
+  hideMessage(errorMsg);
+  showMessage(infoMsg, 'Sending new code...');
+  
+  try {
+    const response = await fetchAPI(API_PATHS.forgot, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: userEmail })
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      showMessage(infoMsg, 'New code sent! Check your email.');
+      stopTimer();
+      startTimer();
+      codeInput.value = '';
+      codeInput.focus();
+    } else {
+      hideMessage(infoMsg);
+      showMessage(errorMsg, data.message);
+    }
+  } catch (error) {
+    hideMessage(infoMsg);
+    showMessage(errorMsg, 'Failed to resend code. Please try again.');
+  }
+});
+
+// Auto-format code input
+codeInput.addEventListener('input', (e) => {
+  e.target.value = e.target.value.replace(/\D/g, '').substring(0, 6);
+});
+</script>
+
+</body>
+</html>

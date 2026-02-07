@@ -1,0 +1,478 @@
+@import url('https://fonts.googleapis.com/css2?family=Alata&family=Montserrat:ital,wght@0,700;0,800;1,700&display=swap');
+
+/* Removed unsupported @custom-variant rule */
+
+
+:root {
+  /* BikyMeeto Color Palette */
+  --accent-yellow: #f1ffc6;
+  --gradient-start: #f0ffaa;
+  --gradient-end: #00552d;
+  --main-green: #00552d;
+  --accent-text: rgb(147, 226, 138);
+  --text-black: #000000;
+  --text-white: #ffffff;
+  
+  /* Default theme variables */
+  --font-size: 16px;
+  --background: #f1ffc6;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #00552d;
+  --primary-foreground: #ffffff;
+  --secondary: #93e28a;
+  --secondary-foreground: #000000;
+  --muted: #f0ffaa;
+  --muted-foreground: #00552d;
+  --accent: #f1ffc6;
+  --accent-foreground: #00552d;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: transparent;
+  --input-background: #ffffff;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #00552d;
+  --radius:15px;
+}
+
+:root {
+
+ 
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Custom colors */
+  --color-accent-yellow: var(--accent-yellow);
+  --color-main-green: var(--main-green);
+  --color-accent-text: var(--accent-text);
+}
+   * {
+    border-color: var(--border);
+    outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
+  }
+  body {
+    background-color: #f1ffc6;
+    color: var(--foreground);
+    font-family: 'Alata', sans-serif;
+    margin: 0;
+    padding: 0;
+   
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      color: #00552d;
+      line-height: 1.3;
+    }
+
+    h1 {
+      text-align: center;
+      color: rgb(2, 149, 36);
+       padding: 0.5em;
+       font-weight: 800;
+    }
+
+    h2 {
+      
+      color: rgb(28, 143, 55);
+      margin: 0;
+      font-weight: 800;
+    }
+
+    h3 {
+         
+          color: var(--ring);
+          margin: 0;
+          font-weight: 800;
+    }
+
+    p {
+      font-family: 'Alata', sans-serif;
+      font-size: var(--text-base);
+      font-weight: 700;
+      line-height: 1.6;
+      color: #000000;
+      margin: 0;
+    }
+
+    label {
+      font-family: 'Alata', sans-serif;
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+    #maincountainer{
+      display: grid;
+    grid-template-columns: 1fr 1fr; 
+    grid-template-rows: auto auto;
+    width: 90%;
+    gap: 50px;
+     
+    }
+    button {
+      font-family: 'Alata', sans-serif;
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      padding: 0.7em 1.5em;
+          display: flex;
+          justify-content:center;
+          align-items: center;
+          
+          background-color: #029524;
+          color: #ffffff;
+          border: none;
+          border-radius: var(--radius-sm);
+          cursor: pointer;
+          font-size: 1em;
+          width: 95.5%;
+          height: 2rem;
+          margin-left:0.9rem;
+  }
+      hr{
+      padding: 0.1em;
+      width: 100%;
+      border: none;
+      border-top: 2px solid rgb(2, 149, 36);
+    }
+    
+
+    input, textarea {
+      font-family: 'Alata', sans-serif;
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+      margin: 0;
+      padding: 0.5em;
+      border: 2px solid #029524;
+      border-radius: var(--radius-sm);
+      width:95%;
+      height: 3rem;
+      font-weight: 800;
+    }
+    span.material-symbols-outlined {
+          color:#029524;                 
+          font-variation-settings: 'FILL' 1;  
+        }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      background-color: var(--background);
+      min-height: 100vh;
+       
+    }
+    section {
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      width: 50;
+      height: fit-content;
+      background-color: #ffffff;
+      border-radius: var(--radius-md);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content:space-between;
+      transition: all 0.4s;
+  
+}
+
+section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px #4ce670;
+}
+    
+    .your-section{min-height:620px;
+    max-height: 700px;}
+    .text{
+      display: flex;
+      flex-direction: column; 
+      justify-content: flex-start;
+      gap: 30px;
+      margin-left:0.9rem;
+      margin-right:0.9rem;
+      padding:0;
+    }
+
+
+    .bottom-text{
+      margin-top: 0.7em;
+      margin-left:0.9rem;
+      padding: 0;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      margin-right:0.9rem;
+    }
+    .price{
+      font-weight: bold;
+      color: rgb(2, 149, 36);
+      font-size:1.5em;
+      margin: 0;
+      
+    }
+
+.your-section img:hover {
+    transform: scale(1.05); /* change this number to zoom more/less → 1.25 = 25% bigger */
+    z-index: 10;
+    box-shadow: 0 10px 20px rgba(7, 238, 34, 0.3); /* optional: nice shadow when zoomed */
+}
+    img{
+       transition: transform 0.4s ease; /* smooth zoom */
+    cursor: zoom-in;
+
+      display: flex;
+      justify-self: center;
+      width: 95%;
+      height: 50%;
+      margin-left:0.9rem;
+      margin-right:0.9rem;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+    }
+    .Plan-Your-Route{
+      min-height:600px;
+    }
+    #route-info{
+      display:flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      align-self: start;
+      margin-bottom: 1em;
+      margin-left:0.9rem;
+    }
+      #route-info label {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+}
+      #route-info label p span{
+        margin-right: 8px;
+        color: var(--brand-green);
+      }
+      #route-info label p {
+        display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      }
+      #route-info span.material-symbols-outlined{         
+      font-size: 20px;   
+      color:#029524;                 
+      font-variation-settings: 'FILL' 1;        
+}
+        
+            .map-placeholder {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-left: 0.9rem;
+            margin-top: 3em;
+            width: 95.5%;
+            height: 300px;
+            border: 2px solid #029524;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(10000deg, var(--gradient-start), var(--gradient-end));
+            font-size: 1.2em;
+            }
+            .map-placeholder p {
+              color:var(--main-green);
+              font-weight: bold;
+              display: flex;
+              justify-content: space-between;
+            }
+          .map-placeholder span.material-symbols-outlined {         
+          font-size: 100px;          }
+      .Rental-Duration{min-height:120px;}
+      .Rental-Duration select,.Rental-Duration label{
+        margin-left:0.9rem;
+        margin-right:0.9rem;
+      }
+      .Payment-Method{min-height:200px;}
+      .radio-card-group {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        margin-top: 50px;
+        margin-left:0.9rem;
+        margin-right: 0.9rem;
+      }
+      .radio-card {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        height:fit-content ;
+        gap: 12px;
+        padding: 8px 20px;
+        border: 2px solid #029524;;
+        border-radius: var(--radius);
+        cursor: pointer;
+      }
+      .radio-card input[type="radio"] {
+        accent-color: #029524;
+        width: 20px;
+        height: 20px;
+      }
+      .radio-card .text-content {
+        display: flex;
+        flex-direction: column;
+      }
+      .radio-card .big-text {
+        font-size: 1.1em;
+        font-weight: bold;
+        margin: 0;
+      }
+      .radio-card .small-text {
+        font-size: 0.9em;
+        color: #555555;
+        margin: 0;
+      }
+      #hours{
+        width: 93%;
+        margin-left:0.9rem;
+        margin-right: 0.9rem;
+        
+      }
+      #card-details{
+       
+        padding:0px;
+      display:flex;
+      flex-direction: row;
+      justify-content: space-evenly;
+      gap: 1em;
+      }
+     
+      #Expiry-date{
+        margin-top: 5px;
+        width:70%;
+      }
+      #numberCVV{
+        margin-top: 5px;
+        width: 100%;
+        display: flex;
+        justify-self: center;
+      }
+      .content{
+        display:flex;
+        flex-direction: column;
+        gap: 1em;
+        margin-left:0.9rem;
+        margin-right: 0.9rem;
+        padding:0;
+      }
+      .numberinfo{
+        display:flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        width:100%;
+      }
+    .Cost-Summary,.Payment-Method,.Rental-Duration{
+      grid-column: 2 ;
+    }
+    .your-section,.Plan-Your-Route{
+      grid-column: 1 ;
+    }
+    .Cost-Summary,.Plan-Your-Route{grid-row:2;}
+    .Payment-Method,.Rental-Duration,.your-section{grid-row:1;}
+    #left{
+      display:flex;
+      flex-direction: column;
+      gap: 1em;
+      margin: 0%;
+    }
+    #right{
+      display:flex;
+      flex-direction: column;
+      gap: 1em;
+      margin: 0%;}
+button {
+  width: 96%;
+  padding: 18px;
+  height: 3em;
+  background: linear-gradient(45deg, #0ef247, #059324);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 30px;
+  transition: all 0.4s;
+  
+}
+
+button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px #029524;
+}
+@media (max-width: 600px) {
+    
+    #maincountainer {
+        /* Override to make it a stacked, single-column layout */
+        display: flex; 
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        
+        /* Reset grid properties that are no longer needed */
+        grid-template-columns: unset;
+        grid-template-rows: unset;
+    }
+    .Plan-Your-Route,.Rental-Duration
+    {
+      margin: 1px auto;
+     display:flex;
+     justify-content: center;
+     
+    }
+    
+    section{width:25rem;}
+    img{max-width:350PX;
+      min-width: 150px;
+      height: 100%;
+    }
+    input{width: 90%;}
+    .map-placeholder{width:90%}
+    select{width:40%}
+    .col-1-group, .col-2-group {
+        /* We can optionally remove the flex-direction: column rule here 
+           if we didn't want the inner items to stack, but usually we do. */
+    }
+    /* Since we switched to Flexbox, the column/row assignments are ignored. */
+}
+html {
+  font-size: var(--font-size);
+  scroll-behavior: smooth;
+}

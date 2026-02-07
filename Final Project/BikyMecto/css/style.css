@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Alata&family=Montserrat:ital,wght@0,700;0,800;1,700&display=swap');
+
+/* Color Themes and variables */
+:root {
+  /* BikyMecto Color Palette */
+  --accent-yellow: #f1ffc6;
+  --gradient-start: #f0ffaa;
+  --gradient-end: #00552d;
+  --main-green: #00552d;
+  --accent-text: #93e28a;
+  --text-black: #000000;
+  --text-white: #ffffff;
+
+  /* Theme Variables */
+  --font-size: 16px;
+  --background: #f1ffc6;
+  --secondary-background: #f8ffe3;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #00552d;
+  --primary-foreground: #ffffff;
+  --secondary: #93e28a;
+  --secondary-foreground: #000000;
+  --muted: #f0ffaa;
+  --muted-foreground: #23704c;
+  --accent: #f1ffc6;
+  --accent-foreground: #00552d;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: var(--main-green);
+  --input-background: #ffffff;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #00552d;
+  --radius: 0.625rem;
+
+  /* Additional Variables for Consistency */
+  --brand-green: #00552d;
+  --text-base: 1rem;
+  --title-weight: 800;
+  --transition: all 0.3s ease;
+  --shadow-sm: 0 2px 4px rgba(0, 85, 45, 0.1);
+  --shadow-md: 0 4px 8px rgba(0, 85, 45, 0.15);
+  --shadow-lg: 0 8px 16px rgba(0, 85, 45, 0.2);
+  --shadow-hover: 0 12px 24px rgba(0, 85, 45, 0.25);
+}
+
+/* Base style */
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+  outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Alata', sans-serif;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  color: var(--main-green);
+  line-height: 1.3;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+p, label, input, textarea, button {
+  font-family: 'Alata', sans-serif;
+  font-size: 1rem;
+  font-weight: var(--font-weight-normal);
+  line-height: 1.5;
+  color: var(--text-black);
+}
+
+button {
+  font-weight: var(--font-weight-medium);
+}
+
+.button-primary,
+.how-it-works__btn {
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--primary);
+  color: var(--text-white);
+  padding: 0.85rem 2.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.button-primary:hover,
+.button-primary:focus-visible,
+.how-it-works__btn:hover,
+.how-it-works__btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 85, 45, 0.25);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media screen and (max-width: 1024px) {
+    html {
+        font-size: 15px;
+    }
+    
+    h1 { font-size: 1.875rem; }
+    h2 { font-size: 1.625rem; }
+    h3 { font-size: 1.375rem; }
+    h4 { font-size: 1.125rem; }
+    
+    .button-primary,
+    .how-it-works__btn {
+        padding: 0.8rem 2rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    html {
+        font-size: 14.5px;
+    }
+    
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+    h4 { font-size: 1.1rem; }
+    
+    p, label, input, textarea, button {
+        font-size: 0.95rem;
+    }
+    
+    .button-primary,
+    .how-it-works__btn {
+        padding: 0.75rem 1.75rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    html {
+        font-size: 14px;
+    }
+    
+    h1 { font-size: 1.625rem; }
+    h2 { font-size: 1.375rem; }
+    h3 { font-size: 1.125rem; }
+    h4 { font-size: 1rem; }
+    
+    p, label, input, textarea, button {
+        font-size: 0.9rem;
+    }
+    
+    .button-primary,
+    .how-it-works__btn {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.875rem;
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    html {
+        font-size: 13.5px;
+    }
+    
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.1rem; }
+    h4 { font-size: 0.95rem; }
+    
+    p, label, input, textarea, button {
+        font-size: 0.85rem;
+    }
+    
+    .button-primary,
+    .how-it-works__btn {
+        padding: 0.65rem 1.25rem;
+        font-size: 0.85rem;
+        max-width: 100%;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    html {
+        font-size: 13px;
+    }
+    
+    h1 { font-size: 1.375rem; }
+    h2 { font-size: 1.125rem; }
+    h3 { font-size: 1rem; }
+    h4 { font-size: 0.9rem; }
+    
+    p, label, input, textarea, button {
+        font-size: 0.8rem;
+    }
+    
+    .button-primary,
+    .how-it-works__btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
+}
+/* Navbar notification bell styles */
+.NavBar_notification-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    margin-right: 1rem;
+}
+
+.NavBar_notification-link:hover {
+    background-color: rgba(0, 85, 45, 0.1);
+}
+
+.NavBar_notification-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--main-green);
+    transition: all 0.3s ease;
+}
+
+.NavBar_notification-link:hover .NavBar_notification-icon {
+    color: var(--accent-text);
+    transform: scale(1.1);
+}
+
+.NavBar_notification-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: var(--destructive);
+    color: var(--text-white);
+    font-size: 0.7rem;
+    font-weight: 700;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.25rem;
+    border: 2px solid var(--background);
+}
+
+.NavBar_notification-badge.show {
+    display: flex;
+}
+
+@media screen and (max-width: 768px) {
+    .NavBar_notification-link {
+        width: 2.25rem;
+        height: 2.25rem;
+        margin-right: 0.75rem;
+    }
+    
+    .NavBar_notification-icon {
+        width: 1.35rem;
+        height: 1.35rem;
+    }
+    
+    .NavBar_notification-badge {
+        font-size: 0.65rem;
+        min-width: 1.1rem;
+        height: 1.1rem;
+    }
+}

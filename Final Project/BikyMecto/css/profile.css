@@ -1,0 +1,793 @@
+/* ===================================
+   ENHANCED PROFILE PAGE STYLES
+   Complete profile.css matching BikyMecto theme
+   =================================== */
+
+/* ===================================
+   PUBLIC PROFILE VIEW WRAPPER
+   =================================== */
+.profile-wrapper {
+    min-height: 100vh;
+    background-color: var(--background);
+    padding: 2rem 0;
+}
+
+/* Adjust container for public view (doesn't conflict with settings) */
+.profile-wrapper .profile-container {
+    max-width: 1000px;
+    margin: 2rem auto 3rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ===================================
+   PROFILE HEADER CARD
+   =================================== */
+.profile-header-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 2rem;
+    border: 2px solid var(--border);
+}
+
+.profile-cover {
+    height: 180px;
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+    position: relative;
+}
+
+.profile-header-content {
+    padding: 0 2rem 2rem;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    margin-top: -60px;
+}
+
+.profile-header-content .profile-picture-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.profile-header-content .profile-picture {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid var(--card);
+    overflow: hidden;
+    background: var(--secondary-background);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+}
+
+.profile-header-content .profile-picture img,
+.profile-header-content .profile-picture .profile-initials {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Profile Initials Styling */
+.profile-initials {
+    width: 100%;
+    height: 100%;
+    background: var(--main-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-white);
+    font-family: 'Montserrat', sans-serif;
+    user-select: none;
+    text-transform: uppercase;
+}
+
+.profile-header-content .profile-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    background: var(--primary);
+    border-radius: 50%;
+    border: 3px solid var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-white);
+    font-size: 16px;
+    box-shadow: 0 2px 8px rgba(0, 85, 45, 0.4);
+}
+
+/* Camera Overlay for Photo Upload */
+.camera-overlay {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: var(--primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 2px 8px rgba(0, 85, 45, 0.3);
+    z-index: 2;
+}
+
+.camera-overlay:hover {
+    background: var(--accent-text);
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
+}
+
+.camera-overlay i {
+    color: white;
+    font-size: 18px;
+}
+
+.profile-header-info {
+    flex: 1;
+    padding-top: 70px;
+}
+
+.profile-name {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--main-green);
+    margin: 0 0 0.5rem 0;
+}
+
+.profile-username {
+    font-size: 1.1rem;
+    color: var(--muted-foreground);
+    margin: 0 0 1rem 0;
+}
+
+.profile-rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.stars-display {
+    display: flex;
+    gap: 0.25rem;
+    color: #fbbf24;
+    font-size: 1.2rem;
+}
+
+.rating-text {
+    color: var(--text-black);
+    font-size: 0.95rem;
+}
+
+.rating-text strong {
+    font-size: 1.1rem;
+    color: var(--primary);
+}
+
+.profile-member-since {
+    color: var(--muted-foreground);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.5rem 0 1.5rem 0;
+}
+
+.btn-edit-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--primary);
+    color: var(--text-white);
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-edit-profile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ===================================
+   PROFILE INFO CARD
+   =================================== */
+.profile-info-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 2rem;
+    border: 2px solid var(--border);
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--main-green);
+    margin: 0 0 1.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--accent-yellow);
+}
+
+.section-title i {
+    color: var(--primary);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.info-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-label i {
+    color: var(--muted-foreground);
+    font-size: 1rem;
+}
+
+.info-value {
+    font-size: 1.1rem;
+    color: var(--text-black);
+    font-weight: 500;
+    padding: 0.75rem;
+    background: var(--secondary-background);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.info-private {
+    color: var(--muted-foreground);
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.bio-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--accent-yellow);
+}
+
+.bio-section h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--main-green);
+    margin: 0 0 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.bio-section p {
+    color: var(--text-black);
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* ===================================
+   RATINGS SECTION
+   =================================== */
+.ratings-section {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+    border: 2px solid var(--border);
+}
+
+/* Rating Stats Card */
+.rating-stats-card {
+    background: linear-gradient(135deg, var(--accent-yellow) 0%, var(--gradient-start) 100%);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 2px solid var(--main-green);
+}
+
+.rating-overview {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.rating-score {
+    text-align: center;
+    padding: 1rem;
+}
+
+.score-number {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--main-green);
+    line-height: 1;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.stars-large {
+    color: #fbbf24;
+    font-size: 1.5rem;
+    margin: 0.5rem 0;
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.total-reviews {
+    color: var(--muted-foreground);
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+.rating-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.rating-bar-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 40px;
+    align-items: center;
+    gap: 1rem;
+}
+
+.star-label {
+    font-weight: 600;
+    color: var(--main-green);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.star-label i {
+    color: #fbbf24;
+}
+
+.rating-bar {
+    height: 8px;
+    background: var(--secondary-background);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--main-green);
+}
+
+.rating-bar-fill {
+    height: 100%;
+    background: var(--main-green);
+    transition: width 0.5s ease;
+}
+
+.rating-count {
+    text-align: right;
+    color: var(--muted-foreground);
+    font-weight: 600;
+}
+
+/* ===================================
+   RATE USER FORM
+   =================================== */
+.rate-user-card {
+    background: var(--secondary-background);
+    border: 2px solid var(--main-green);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.rate-user-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--main-green);
+    margin: 0 0 1.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.rating-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.star-rating-input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 2.5rem;
+}
+
+.star-rating-input input {
+    display: none;
+}
+
+.star-rating-input label {
+    cursor: pointer;
+    color: #cbd5e1;
+    transition: all 0.2s ease;
+}
+
+.star-rating-input label:hover,
+.star-rating-input label:hover ~ label,
+.star-rating-input input:checked ~ label {
+    color: #fbbf24;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--muted-foreground);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'Alata', sans-serif;
+    font-size: 1rem;
+    resize: vertical;
+    background: var(--input-background);
+    transition: var(--transition);
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 85, 45, 0.1);
+}
+
+.char-count {
+    text-align: right;
+    color: var(--muted-foreground);
+    font-size: 0.85rem;
+}
+
+.btn-submit-rating {
+    padding: 1rem 2rem;
+    background: var(--primary);
+    color: var(--text-white);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-submit-rating:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.login-prompt {
+    background: var(--accent-yellow);
+    border: 2px solid var(--main-green);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-prompt i {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.login-prompt p {
+    font-size: 1.1rem;
+    color: var(--text-black);
+    margin: 0;
+}
+
+.login-prompt a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.login-prompt a:hover {
+    color: var(--accent-text);
+}
+
+/* ===================================
+   REVIEWS LIST
+   =================================== */
+.reviews-list {
+    margin-top: 2rem;
+}
+
+.reviews-list h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--main-green);
+    margin: 0 0 1.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.review-card {
+    background: var(--secondary-background);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: var(--transition);
+}
+
+.review-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-text);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.reviewer-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+}
+
+/* Reviewer Avatar Initials */
+.reviewer-avatar-initials {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--main-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-white);
+    font-family: 'Montserrat', sans-serif;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+.reviewer-info h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--main-green);
+    margin: 0;
+}
+
+.review-username {
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+    margin: 0.25rem 0 0 0;
+}
+
+.review-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+}
+
+.review-rating i {
+    color: #fbbf24;
+    font-size: 0.9rem;
+}
+
+.review-date {
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+}
+
+.review-content {
+    padding-left: 64px;
+}
+
+.review-content p {
+    color: var(--text-black);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.no-reviews {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--muted-foreground);
+}
+
+.no-reviews i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.no-reviews p {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+@media (max-width: 768px) {
+    .profile-wrapper .profile-container {
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    .profile-header-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 1rem 1.5rem;
+    }
+
+    .profile-header-info {
+        padding-top: 1rem;
+    }
+
+    .profile-name {
+        font-size: 1.5rem;
+    }
+
+    .rating-overview {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-info-card,
+    .ratings-section,
+    .rate-user-card {
+        padding: 1.5rem;
+    }
+
+    .rating-stats-card {
+        padding: 1.5rem;
+    }
+
+    .review-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .review-rating {
+        align-items: flex-start;
+    }
+
+    .review-content {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-header-content .profile-picture {
+        width: 120px;
+        height: 120px;
+    }
+
+    .profile-header-content {
+        margin-top: -50px;
+    }
+
+    .score-number {
+        font-size: 3rem;
+    }
+
+    .stars-large {
+        font-size: 1.2rem;
+    }
+
+    .star-rating-input {
+        font-size: 2rem;
+    }
+
+    /* Adjust initials font size for smaller screens */
+    .profile-initials {
+        font-size: 2.5rem;
+    }
+
+    .reviewer-avatar-initials {
+        font-size: 0.95rem;
+    }
+
+    .camera-overlay {
+        width: 35px;
+        height: 35px;
+    }
+
+    .camera-overlay i {
+        font-size: 16px;
+    }
+}
+
+/* ===================================
+   PRINT STYLES
+   =================================== */
+@media print {
+    .navbar,
+    .footer,
+    .rate-user-card,
+    .btn-edit-profile,
+    .camera-overlay,
+    .dark_light {
+        display: none;
+    }
+
+    .profile-wrapper {
+        background: var(--card);
+    }
+
+    .profile-header-card,
+    .profile-info-card,
+    .ratings-section {
+        box-shadow: none;
+        border: 1px solid var(--border);
+    }
+}
