@@ -24,8 +24,8 @@ Final Project/
 │   ├── First_Half_Report.pdf
 │   └── Second_Half_Report.pdf
 │
-├── Video/                   # Project presentation video
-│   └── Website_Presentation.mp4
+├── Video/                  # Project presentation video link since we have a size limit
+│   └── Website_Presentation_link.txt
 │
 └── README.md                # Project description and instructions
 
