@@ -14,20 +14,22 @@ BikyMecto lets our students enjoy a stress-free journey away from school obligat
 
 ## Project Structure
 The repository is organized as follows:
+```
 Final Project/
 │
 ├── BikyMecto/               # Main website folder
 │
-├── bikemectodb.sql         # Database file
+├── bikemectodb.sql          # Database file
 │
 ├── Report/                  # Project documentation
 │   ├── First_Half_Report.pdf
 │   └── Second_Half_Report.pdf
 │
-├── Video/                  # Project presentation video link since we have a size limit
+├── Video/                   # Project presentation link file (size regulations conflicts)
 │   └── Website_Presentation_link.txt
 │
 └── README.md                # Project description and instructions
+```
 
 ## How to Run the Project
 
